@@ -12,6 +12,7 @@ import { dadosGrafico, type PontoGrafico } from '@/features/precos/lib/precos';
 import { resolverMercado } from '@/features/lista/lib/acoes';
 import { abrirF1 } from '@/features/item/item';
 import { CampoData, SeletorMercado } from '@/features/fechar/Campos';
+import { CasaDet } from '@/features/receitas/CasaDet';
 import { DetReceita } from '@/features/receitas/DetReceita';
 import { detalheAtual } from './comum';
 
@@ -28,7 +29,7 @@ export function Detalhe() {
       <FaixaCel />
       <div className={'det' + (volta ? '' : ' det-raiz')}>
         {volta && <div className="det-topo"><button type="button" className="btn-icone" data-k="volta" aria-label={'Voltar para ' + rotulo} onClick={() => tentarFechar(() => navegar(semFolhas(pilha()).slice(0, -1)))}><Icone n="volta" /><span>{rotulo}</span></button></div>}
-        {at.t === 'compra' ? <DetCompra key={at.id} id={at.id} /> : at.t === 'receita' ? <DetReceita key={at.id} id={at.id} /> : <DetProduto key={at.id} pid={at.id} />}
+        {at.t === 'compra' ? <DetCompra key={at.id} id={at.id} /> : at.t === 'casa' ? <CasaDet key="casa" /> : at.t === 'receita' ? <DetReceita key={at.id} id={at.id} /> : <DetProduto key={at.id} pid={at.id} />}
       </div>
     </section>
   );

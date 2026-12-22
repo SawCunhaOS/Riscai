@@ -9,7 +9,7 @@ import type { Folha } from './folhas';
 import type { Periodo } from '@/features/compras/lib/compras';
 
 export type Tela = 'lista' | 'receitas' | 'avulsas' | 'compras' | 'precos' | 'ajustes' | 'recebida';
-export interface Det { t: 'compra' | 'produto' | 'receita'; id: string }
+export interface Det { t: 'compra' | 'produto' | 'receita' | 'casa'; id: string }
 /** `fica`: undoing it brings back everything that was erased, so it waits to be dismissed. */
 export interface Toast { texto: string; rotulo?: string; acao?: () => void; fica?: boolean }
 export interface Prefs { modo?: 'proprio' | 'exemplo'; viu?: boolean; exemploMudou?: boolean; ultimoBackup?: string; faixaInstalar?: 'vista'; faixaNome?: 'vista' }
@@ -158,7 +158,7 @@ export async function comDesfazer(texto: string, mudar: (d: Dados) => void, { de
   const marca = S.rev;
   avisar(texto, 'Desfazer', () => {
     if (S.rev !== marca) { avisar('Não dá mais para desfazer: a lista mudou em outra aba.'); return; }
-    void aplicar((d) => { Object.assign(d, structuredClone(antes)); }).then((ok) => { if (ok) { aoDesfazer?.(); anunciar('Desfeito'); } });
+    void aplicar((d) => { for (const k of Object.keys(d) as (keyof Dados)[]) if (!(k in antes)) Reflect.deleteProperty(d, k); Object.assign(d, structuredClone(antes)); }).then((ok) => { if (ok) { aoDesfazer?.(); anunciar('Desfeito'); } });
   });
   return true;
 }

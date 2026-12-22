@@ -4,10 +4,11 @@ import { S, comDesfazer, depois } from '@/app/store';
 import { $, abrir } from '@/app/navegacao';
 import { navegar, pilha, semFolhas } from '@/app/rota';
 import { Icone } from '@/shared/ui/Icon';
-import { plural } from '@/shared/lib/format';
-import { lista } from '@/shared/lib/model';
+import { chaveDe, plural } from '@/shared/lib/format';
+import { lista, type Ingrediente } from '@/shared/lib/model';
 import { linhas } from '@/features/lista/lista';
 import { TitDet } from '@/pages/Detalhe';
+import { jaTem, mapaCasa, marcarSempre, textoCasa } from './lib/casa';
 import { escalar, levarParaLista, receita, textoQuanto } from './lib/receita';
 import { abrirReceita } from './receitas';
 import { Porcoes } from './ReceitaFolha';
@@ -15,9 +16,9 @@ import { Porcoes } from './ReceitaFolha';
 const NOVA = 'nova';
 
 export function DetReceita({ id }: { id: string }) {
-  const r = receita(S.dados, id), [porcoes, setPorcoes] = useState<number | null>(null), [fora, setFora] = useState<Set<string>>(new Set()), [destino, setDestino] = useState<string | null>(null), [exc, setExc] = useState(false);
+  const r = receita(S.dados, id), [porcoes, setPorcoes] = useState<number | null>(null), [mudou, setMudou] = useState<Record<string, boolean>>({}), [destino, setDestino] = useState<string | null>(null), [exc, setExc] = useState(false);
   if (!r) return null;
-  const n = porcoes ?? r.porcoes, vao = r.ingredientes.filter((i) => !fora.has(i.id)), alvo = destino === NOVA || S.dados.listas.some((l) => l.id === destino) ? destino! : lista(S.dados).id;
+  const n = porcoes ?? r.porcoes, casa = mapaCasa(S.dados), sit = (i: Ingrediente) => casa.get(chaveDe(i.nome)), vai = (i: Ingrediente) => mudou[i.id] ?? !jaTem(sit(i)), vao = r.ingredientes.filter(vai), alvo = destino === NOVA || S.dados.listas.some((l) => l.id === destino) ? destino! : lista(S.dados).id;
   const levar = async () => {
     let res = { listaId: '', novos: 0, ja: 0 };
     const velha = semFolhas(pilha()), nomeL = alvo === NOVA ? r.nome : S.dados.listas.find((l) => l.id === alvo)!.nome;
@@ -41,8 +42,9 @@ export function DetReceita({ id }: { id: string }) {
     <section className="sec"><h2>Ingredientes</h2>
       <p className="apoio">Desmarque o que você já tem em casa.</p>
       <ul className="tem">{r.ingredientes.map((i) => <li key={i.id}><label className="fica">
-        <input type="checkbox" checked={!fora.has(i.id)} onChange={() => { const s = new Set(fora); if (!s.delete(i.id)) s.add(i.id); setFora(s); }} />
-        <span>{i.nome}</span><span className="st">{textoQuanto(escalar(i.qtd, r.porcoes, n), i.med)}</span></label></li>)}</ul>
+        <input type="checkbox" checked={vai(i)} onChange={() => { setMudou({ ...mudou, [i.id]: !vai(i) }); }} />
+        <span className="ing-n"><span>{i.nome}</span>{sit(i) && <small>{textoCasa(sit(i))}</small>}</span><span className="st">{textoQuanto(escalar(i.qtd, r.porcoes, n), i.med)}</span></label>
+        {!vai(i) && !sit(i)?.sempre && <button type="button" className="btn-txt sempre" aria-label={'Sempre tenho ' + i.nome + ' em casa'} onClick={() => void comDesfazer(i.nome + ' vai começar desmarcado nas receitas.', (d) => { marcarSempre(d, i.nome, true); })}>Sempre tenho</button>}</li>)}</ul>
     </section>
     <div className="levar">
       <span className="sel"><select aria-label="Levar para qual lista" id="det-lista" value={alvo} onChange={(e) => setDestino(e.target.value)}>

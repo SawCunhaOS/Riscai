@@ -1,6 +1,6 @@
 // Backup file: the same format as the prototype, so a backup made there restores here. Untrusted input is checked field by field.
 import { chaveDe, isoLocal, paraData } from '@/shared/lib/format';
-import { MEDIDAS, type Compra, type CompraAberta, type Dados, type Emb, type Ingrediente, type Item, type ItemCompra, type Lista, type Nome, type Pedido, type Perfil, type Receita, type Valores } from '@/shared/lib/model';
+import { MEDIDAS, type Compra, type CompraAberta, type Dados, type Emb, type EmCasa, type Ingrediente, type Item, type ItemCompra, type Lista, type Nome, type Pedido, type Perfil, type Receita, type Valores } from '@/shared/lib/model';
 
 export const FORMATO = 'lista-compras-backup';
 export type Motivo = 'nao_e_backup' | 'danificado' | 'versao_nova' | 'vazio' | 'grande';
@@ -61,10 +61,12 @@ export function lerBackup(texto: string): Lido {
     listas.forEach((l) => exigir(!!l.compraAberta === itens.some((i) => i.listaId === l.id && i.status === 'carrinho')));
     const receitas = d.receitas == null ? [] : col<Receita>(d.receitas, (r) => { const ings = col<Ingrediente>(r.ingredientes, (i) => ({ id: id(i.id), nome: txt(i.nome, 80), ...quanto(i) })); exigir(ings.length);
       exigir(typeof r.preparo === 'string' && r.preparo.length <= 4000); return { id: id(r.id), nome: txt(r.nome, 60), porcoes: int(r.porcoes, 1, 99), ingredientes: ings, preparo: r.preparo }; });
+    exigir(d.casa == null || (Array.isArray(d.casa) && d.casa.length <= 2000));
+    const casa = ((d.casa ?? []) as unknown[]).map((x): EmCasa => { const e = obj(x); exigir(e.sempre == null || e.sempre === true); return { nome: txt(e.nome, 80), ...(e.sempre ? { sempre: true as const } : {}), ...(e.acabouEm == null ? {} : { acabouEm: ms(e.acabouEm) }) }; });
     if (!itens.length && !compras.length && !receitas.length) return falha('vazio');
     // optional (older backups and the prototype's have none); checked like the rest
     const perfil = nulo(d.perfil, (p): Perfil => { const o = obj(p), m = merc(o.mercadoId); return { nome: txt(o.nome, 40), ...(m ? { mercadoId: m } : {}) }; });
     const criado = new Date(B.criadoEm as string); exigir(!isNaN(criado.getTime()));
-    return { ok: true, criadoEm: criado, dados: { versao: 1, listaAtivaId: lst(d.listaAtivaId), exemplo: false, listas, produtos, mercados, itens, compras, ...(perfil ? { perfil } : {}), ...(receitas.length ? { receitas } : {}) } };
+    return { ok: true, criadoEm: criado, dados: { versao: 1, listaAtivaId: lst(d.listaAtivaId), exemplo: false, listas, produtos, mercados, itens, compras, ...(perfil ? { perfil } : {}), ...(receitas.length ? { receitas } : {}), ...(casa.length ? { casa } : {}) } };
   } catch { return falha('danificado'); }
 }

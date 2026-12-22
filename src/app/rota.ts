@@ -12,14 +12,14 @@ interface Estado { app: 'rc'; p: Pilha; busca?: string }
 
 export const semFolhas = (p: Pilha) => p.filter((x) => !x.startsWith('f:'));
 const mesma = (a: Pilha, b: Pilha) => a.length === b.length && a.every((x, i) => x === b[i]);
-const DET = /^(compra|item|receita)-[A-Za-z0-9-]+$/;
+const DET = /^(compra|item|receita|casa)-[A-Za-z0-9-]+$/;
 const caminho = (p: Pilha) => { const b = semFolhas(p); return b.length <= 1 ? '/' : '/' + b.slice(1).join('/'); };
 
 /** Stack of an address typed or opened from a link; anything unknown falls back to the list. */
 export function pilhaDoCaminho(path: string): Pilha {
   const [aba, ...resto] = path.split('/').filter(Boolean);
   if (aba === 'recebida') return ['lista', 'recebida'];
-  if (!aba || aba === 'lista' || !(ABAS as readonly string[]).includes(aba)) return DET.test(aba ?? '') ? ['lista', aba.startsWith('compra') ? 'compras' : aba.startsWith('receita') ? 'receitas' : 'precos', aba] : ['lista'];
+  if (!aba || aba === 'lista' || !(ABAS as readonly string[]).includes(aba)) return DET.test(aba ?? '') ? ['lista', aba.startsWith('compra') ? 'compras' : /^(receita|casa)/.test(aba) ? 'receitas' : 'precos', aba] : ['lista'];
   const k = resto.findIndex((x) => !DET.test(x));
   return ['lista', aba, ...(k < 0 ? resto : resto.slice(0, k))];
 }

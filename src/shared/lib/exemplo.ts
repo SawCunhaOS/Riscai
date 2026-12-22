@@ -44,6 +44,7 @@ export function exemploCompleto(): Dados {
   d.mercados.push({ id: 'mP', nome: 'Padaria Exemplo', chave: 'padaria exemplo' });
   nova(38, 'Pão francês', 750, 'mP'); nova(24, 'Pão francês', 800, 'mP'); nova(17, 'Gelo', 1200); nova(9, 'Pão francês', 850, 'mP'); nova(3, 'Pilha AA', 1890); nova(1, 'Gelo', 1300);
   const rec = (id: string, nome: string, porcoes: number, ings: [string, number | null, Med][], preparo: string) => ({ id, nome, porcoes, preparo, ingredientes: ings.map(([n, qtd, med], k) => ({ id: id + 'i' + k, nome: n, qtd, med })) });
+  d.casa = [{ nome: 'Sal', sempre: true }, { nome: 'Azeite', sempre: true }];
   d.receitas = [
     rec('r1', 'Macarrão ao molho de tomate', 4, [['Macarrão', 500_000, 'g'], ['Tomate', 800_000, 'g'], ['Cebola', 1000, 'un'], ['Alho', 3000, 'dente'], ['Azeite', 2000, 'sopa'], ['Queijo ralado', 1000, 'pacote'], ['Sal', null, 'gosto']],
       'Pique o tomate, a cebola e o alho.\nRefogue a cebola e o alho no azeite, junte o tomate e cozinhe por 20 minutos.\nCozinhe o macarrão em água com sal, escorra e misture ao molho.\nSirva com o queijo ralado.'),

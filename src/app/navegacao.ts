@@ -11,12 +11,12 @@ export const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').mat
 
 /* ---------- routes ---------- */
 const existe = (x: string) => x.startsWith('compra-') ? S.dados.compras.some((c) => c.id === x.slice(7)) : x.startsWith('receita-') ? !!S.dados.receitas?.some((r) => r.id === x.slice(8)) : x.startsWith('item-') ? registros(S.dados, x.slice(5)).length > 0 : true;
-export const abaDe = (p: Pilha): Aba | 'recebida' => p[1] === 'recebida' ? 'recebida' : (ABAS as readonly string[]).includes(p[1]) ? p[1] as Aba : !p[1] ? 'lista' : p[1].startsWith('compra-') ? 'compras' : p[1].startsWith('receita-') ? 'receitas' : 'precos';
+export const abaDe = (p: Pilha): Aba | 'recebida' => p[1] === 'recebida' ? 'recebida' : (ABAS as readonly string[]).includes(p[1]) ? p[1] as Aba : !p[1] ? 'lista' : p[1].startsWith('compra-') ? 'compras' : /^(receita|casa)-/.test(p[1]) ? 'receitas' : 'precos';
 function derivar(p: Pilha) {
   S.tela = abaDe(p);
-  S.det = p.filter((x) => /^(compra|item|receita)-/.test(x)).map((x) => x.startsWith('receita-') ? { t: 'receita' as const, id: x.slice(8) } : x.startsWith('compra-') ? { t: 'compra' as const, id: x.slice(7) } : { t: 'produto' as const, id: x.slice(5) });
+  S.det = p.filter((x) => /^(compra|item|receita|casa)-/.test(x)).map((x) => x.startsWith('casa-') ? { t: 'casa' as const, id: x.slice(5) } : x.startsWith('receita-') ? { t: 'receita' as const, id: x.slice(8) } : x.startsWith('compra-') ? { t: 'compra' as const, id: x.slice(7) } : { t: 'produto' as const, id: x.slice(5) });
 }
-export const rotaDe = (x: Det) => ({ compra: 'compra-', produto: 'item-', receita: 'receita-' })[x.t] + x.id;
+export const rotaDe = (x: Det) => ({ compra: 'compra-', produto: 'item-', receita: 'receita-', casa: 'casa-' })[x.t] + x.id;
 
 /** What each route kept when left: scroll and the control with focus (data-k). */
 const vista: Record<string, { d?: number; i?: number; k?: string }> = {};
@@ -71,7 +71,7 @@ export const focarTela = (alvo?: HTMLElement | null) => { const n = alvo ?? titu
 
 export function titulo() {
   const x = S.det[S.det.length - 1], c = x && x.t === 'compra' ? S.dados.compras.find((y) => y.id === x.id) : undefined;
-  const t = c ? tituloCompra(S.dados, c) + ', ' + diaMes(c.data) : x?.t === 'receita' ? S.dados.receitas?.find((r) => r.id === x.id)?.nome ?? 'Receita' : x ? produto(S.dados, x.id).nome : S.tela === 'recebida' ? 'Lista recebida' : NOMES[S.tela];
+  const t = c ? tituloCompra(S.dados, c) + ', ' + diaMes(c.data) : x?.t === 'casa' ? 'Em casa' : x?.t === 'receita' ? S.dados.receitas?.find((r) => r.id === x.id)?.nome ?? 'Receita' : x ? produto(S.dados, x.id).nome : S.tela === 'recebida' ? 'Lista recebida' : NOMES[S.tela];
   return t + ' · Riscaí';
 }
 export const nomeMerc = (id: string | null | undefined) => nomeMercado(S.dados, id);

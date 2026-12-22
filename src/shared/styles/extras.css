@@ -79,7 +79,7 @@
 
 /* ---------- receitas ---------- */
 .rec-grupo{margin-top:8px}.rec-grupo .ic{width:20px;height:20px;color:var(--txt2);flex:none}
-#detalhe[data-t=receita]{background:var(--sup)}
+#detalhe[data-t=receita],#detalhe[data-t=casa]{background:var(--sup)}
 .acoes-rec{display:flex;gap:4px 24px;margin:2px 0 8px}
 .porcoes{max-width:320px}
 .porcoes output{flex:1;text-align:center;font-weight:600;font-size:17px;white-space:nowrap}
@@ -90,7 +90,9 @@
 .tem li+li{border-top:1px solid var(--fio)}
 .tem .fica>span:first-of-type{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .tem .fica .st{text-align:right;padding-left:8px}
-.tem .fica:has(input:not(:checked)) span{color:var(--txt2);text-decoration:line-through}
+.tem .ing-n small{display:block;font-size:14px;line-height:19px;font-weight:400;color:var(--txt2)}
+.tem .fica:has(input:not(:checked)) :is(.ing-n>span,.st){color:var(--txt2);text-decoration:line-through}
+.tem .sempre{margin:-6px 0 4px 34px;padding:0 4px;font-size:15px}
 .levar{position:sticky;bottom:-32px;z-index:1;display:grid;gap:8px;margin:12px calc(-1*var(--mt)) 0;padding:12px var(--mt);background:var(--fora)}
 .levar .sel select{width:100%;background:var(--sup)}
 .levar .btn{min-height:52px}.levar .btn[aria-disabled=true]{background:none;color:var(--txt2);border:1.5px solid var(--cont)}
@@ -116,3 +118,9 @@ textarea#rec-prep{width:100%;border:1.5px solid var(--cont);border-radius:12px;b
 @media (max-width:374px){.rot-aba{font-size:12px}}
 @media (min-width:720px) and (max-width:899px){.menu a{padding:0 10px;gap:6px}.rot-aba{font-size:15px}}
 @media (max-height:680px){.levar{position:static}}
+/* em casa */
+.casa-grupo{margin-top:16px}
+.lin-casa{display:flex;align-items:center;gap:8px;min-height:60px;padding:6px 0}.lin-casa+.lin-casa{border-top:1px solid var(--fio)}
+.lin-casa .l1 b{font-weight:500}.lin-casa .btn-2{flex:none;min-height:48px}.lin-casa .btn-icone{margin-right:-12px}
+.casa-novo{display:flex;gap:8px;margin-top:8px}.casa-novo input{flex:1}.casa-novo .btn{flex:none;min-height:52px}
+@media (max-width:300px){.lin-casa,.casa-novo{flex-wrap:wrap}}

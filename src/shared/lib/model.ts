@@ -15,6 +15,8 @@ export interface Ingrediente { id: string; nome: string; qtd: number | null; med
 export interface Receita { id: string; nome: string; porcoes: number; ingredientes: Ingrediente[]; preparo: string }
 /** What a recipe asks of a list item, already scaled; the name stays even if the recipe is deleted. */
 export interface Pedido { receitaId: string; nome: string; porcoes: number; qtd: number | null; med: Med }
+/** At home: always there, or ran out at that moment (a later purchase ends it). By name, so it needs no product. */
+export interface EmCasa { nome: string; sempre?: true; acabouEm?: number }
 export interface Item extends Valores { id: string; listaId: string; produtoId: string; status: Status; ordem: number; marcadoEm?: number; pede?: Pedido[] }
 export interface ItemCompra extends Valores { id: string; produtoId: string; nome: string }
 export interface Compra { id: string; listaId: string; listaNome: string; avulsa?: true; mercadoId: string | null; data: string; fechadaEm: number; itens: ItemCompra[] }
@@ -23,7 +25,7 @@ export interface Lista { id: string; nome: string; ultimoMercadoId: string | nul
 export interface Nome { id: string; nome: string; chave: string }
 /** Who uses this device: the name typed at the opening and, optionally, the usual market. Never leaves the device except in a shared list. */
 export interface Perfil { nome: string; mercadoId?: string }
-export interface Dados { versao: 1; listaAtivaId: string; exemplo: boolean; listas: Lista[]; produtos: Nome[]; mercados: Nome[]; itens: Item[]; compras: Compra[]; perfil?: Perfil; receitas?: Receita[] }
+export interface Dados { versao: 1; listaAtivaId: string; exemplo: boolean; listas: Lista[]; produtos: Nome[]; mercados: Nome[]; itens: Item[]; compras: Compra[]; perfil?: Perfil; receitas?: Receita[]; casa?: EmCasa[] }
 /** One purchase of a product, with the purchase it came from. */
 export interface Registro extends ItemCompra { compraId: string; data: string; fechadaEm: number; mercadoId: string | null }
 
