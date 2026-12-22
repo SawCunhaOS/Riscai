@@ -4,7 +4,7 @@
 
 *Pegou? Riscaí.* Lista de compras de mercado: anote o que falta em casa, risque com um toque o que já pegou, feche a compra e veja quanto gastou e o que subiu de preço.
 
-**Site:** https://sawcunhaos.github.io/Riscai/
+**Site:** https://riscai.sawcunhaos.com.br/
 
 Sem conta e sem senha: tudo fica só no aparelho da pessoa, no navegador, e nada vai para servidor. Funciona no celular, no tablet e no computador, pode ser instalado como aplicativo e abre sem internet depois da primeira visita.
 
@@ -20,7 +20,7 @@ Sem conta e sem senha: tudo fica só no aparelho da pessoa, no navegador, e nada
 | Tela | Conteúdo |
 |---|---|
 | **Boas-vindas** | Só na primeira abertura, em 3 passos na mesma tela, com indicador de passo e Voltar. 1: o que é, com a demonstração "Anotou, pegou, riscou.". 2: como usar, em quatro linhas. 3: cadastro. Só o nome é obrigatório; o nome da primeira lista já vem como "Compra do mês" e o mercado de costume é opcional. Ao terminar, a Lista abre pronta para anotar, com "Oi, Ana. Sua lista está pronta.". Em Ajustes, "Como funciona" mostra os passos 1 e 2. |
-| **Lista** | Várias listas. Anotar com o teclado: o item já vem com a quantidade e o último preço pago, marcado com "~" de estimado. Um toque risca o item em uva e, um segundo depois do último toque, ele desce para "No carrinho". "Não encontrados", total do carrinho e Desfazer. |
+| **Lista** | Várias listas. Anotar com o teclado, com quantidade ("2 leite") ou vários de uma vez ("café, açúcar"), com sugestões do que você já usou e "Repor o que você já comprou". O item já vem com a quantidade e o último preço pago, marcado com "~" de estimado. Um toque risca o item em uva e, um segundo depois do último toque, ele desce para "No carrinho". "Não encontrados", total do carrinho e Desfazer. |
 | **Item** | Quantidade por unidade ou por quilo, tamanho da embalagem (para comparar por quilo, litro ou unidade), preço e total do item, "Não encontrei" e "Tirar da lista". |
 | **Fechar compra** | Mercado (vem o último da lista ou, na primeira vez, o mercado de costume do cadastro), data, preços estimados para conferir e o que faltou e continua na lista. O rascunho fica guardado. |
 | **Compartilhar e lista recebida** | Texto ("Lista de Ana: Compra do mês" e os itens por comprar) pelo menu de envio do aparelho ou pelo WhatsApp, e um link com a lista dentro do endereço. Quem abre vê "Enviada por Ana" e a lista, e escolhe **Salvar como lista minha** (nome repetido ganha "(2)") ou **Agora não**. Preços e mercado nunca vão. |

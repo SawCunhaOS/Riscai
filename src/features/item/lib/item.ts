@@ -1,5 +1,5 @@
 // The item form (F1): draft of typed values and its reading into Valores, with the error messages.
-import { fmtKg, fmtNum, limpo } from '@/shared/lib/format';
+import { brl, fmtKg, fmtNum, limpo } from '@/shared/lib/format';
 import type { Item, ItemCompra, Valores } from '@/shared/lib/model';
 
 export type UnEmb = 'g' | 'kg' | 'ml' | 'L' | 'un';
@@ -48,6 +48,10 @@ export function lerF1(r: Rascunho, o: Item | ItemCompra, repetido: boolean): { e
   v.pesoConf = r.modo === 'kg' && ((o.pesoConf && o.modo === 'kg') || r.pesoTocado);
   return { erros, v };
 }
+
+/** Typing "5" for five reais writes R$ 0,05: below 50 cents the app asks. */
+export const poucoDemais = (preco: number) => preco > 0 && preco < 50;
+export const avisoPouco = (preco: number) => `${brl(preco)} é bem pouco. Para ${brl(preco * 100)}, digite ${preco}00.`;
 
 /**
  * A price typed like a till: digits push in from the right (7 digits at most, so R$ 99.999,99).

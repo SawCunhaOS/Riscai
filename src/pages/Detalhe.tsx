@@ -6,7 +6,7 @@ import { NOMES, navegar, pilha, semFolhas, type Aba } from '@/app/rota';
 import { FaixaCel } from '@/app/Layout';
 import { Icone } from '@/shared/ui/Icon';
 import { brl, dataCurta, dataLonga, isoLocal, plural, validarData } from '@/shared/lib/format';
-import { comparar, confirmados, ehEstimado, fraseVariacao, medida, quantidade, resumo, sufixo, textoMedida, textoMeta, textoPct, textoPorMedida, textoPreco, textoQtd, textoQuantidades, textoResumo, variacao, type ComPreco } from '@/shared/lib/calc';
+import { comparar, confirmados, ehEstimado, fraseVariacao, medida, quantidade, resumo, sufixo, textoMedida, textoMeta, textoPct, textoPorMedida, textoPreco, textoQtd, textoQuantidades, textoResumo, textoTotal, tudoSemPreco, variacao, type ComPreco } from '@/shared/lib/calc';
 import { nomeMercado, origemCompra, produto, recentes, registros, tituloCompra } from '@/shared/lib/model';
 import { dadosGrafico, type PontoGrafico } from '@/features/precos/lib/precos';
 import { resolverMercado } from '@/features/lista/lib/acoes';
@@ -53,8 +53,8 @@ function DetCompra({ id }: { id: string }) {
   return <>
     <TitDet t={tituloCompra(S.dados, c)} />
     <p className="apoio">{dataLonga(c.data) + ' · ' + origemCompra(S.dados, c)}</p>
-    <p className="total-det" id="det-total">{brl(r.total)}</p>
-    <p className="apoio">{[plural(c.itens.length, 'item', 'itens'), textoResumo(r)].filter(Boolean).join(' · ')}</p>
+    <p className="total-det" id="det-total">{textoTotal(c.itens)}</p>
+    <p className="apoio">{[plural(c.itens.length, 'item', 'itens'), !tudoSemPreco(c.itens) && textoResumo(r)].filter(Boolean).join(' · ')}</p>
     {ed ? <div className="bloco">
       <SeletorMercado s={edicao} prefixo="ed" /><CampoData s={edicao} id="ed-data" />
       <div className="fila" style={{ marginTop: 16 }}>

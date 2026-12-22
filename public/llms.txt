@@ -2,7 +2,7 @@
 
 > Pegou? Riscaí. Aplicativo web gratuito, em português, de lista de compras de mercado. A pessoa anota o que falta em casa, risca com um toque o que já pegou no mercado, fecha a compra com o mercado e a data, e depois vê quanto gastou por mês e o que subiu de preço. Sem conta, sem senha e sem servidor: os dados ficam no navegador do aparelho. Na primeira abertura, pede só o nome (e, se quiser, o nome da primeira lista e o mercado de costume), guardados no aparelho. Instalável no Android e no iPhone; abre sem internet depois da primeira visita.
 
-- [Abrir o aplicativo](https://sawcunhaos.github.io/Riscai/): a lista
+- [Abrir o aplicativo](https://riscai.sawcunhaos.com.br/): a lista
 - [Código-fonte](https://github.com/SawCunhaOS/Riscai): React + TypeScript, licença Apache-2.0
 
 ## Telas

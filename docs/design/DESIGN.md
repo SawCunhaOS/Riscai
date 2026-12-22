@@ -3,6 +3,7 @@
 - Cor de "já peguei": **uva** #7A32A5 no claro, #D49DFC no escuro (estudo-de-cores.md). Onde se lê beterraba, vale uva. Sem opção de cor em Ajustes.
 - Cinco abas: Lista, **Avulsas**, Compras, Preços, Ajustes. Avulsa = compra de um item sem lista, com mercado opcional.
 - Compras sem mercado são comparadas entre si.
+- v1.1.0 (22/12/2026, vence ux2.md): os avisos somem sozinhos (10 s com Desfazer, 5 s sem), menos Apagar tudo e Restaurar; "1 un" não aparece na linha e "Pôr preço" vira "Preço" em A comprar; "2 leite" e vírgulas são lidos ao anotar, com Desfazer.
 - Pendente: pesquisar "Riscaí" no INPI, classes 9 e 42.
 
 # DESIGN 2: Risca, app de lista de compras (fonte única da rodada 2)

@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { S, anunciar, depois, emit, type Det } from '@/app/store';
 import { $, focarTela, irDetalhe, irPara, mDuplo } from '@/app/navegacao';
 import { Icone, Marca } from '@/shared/ui/Icon';
-import { brl, plural } from '@/shared/lib/format';
-import { resumo } from '@/shared/lib/calc';
+import { plural } from '@/shared/lib/format';
+import { textoTotal } from '@/shared/lib/calc';
 import { comprasOrd, nomeMercado } from '@/shared/lib/model';
 import { PERIODOS, filtrar, mercadosUsados, type Periodo } from '@/features/compras/lib/compras';
 import { linhasPrecos } from '@/features/precos/linhas';
@@ -32,7 +32,7 @@ export function aposFiltro() {
   if (S.mercado !== 'todos' && !mercadosUsados(S.dados).includes(S.mercado === 'sem' ? null : S.mercado)) S.mercado = 'todos';
   S.mes = null; emit();
   const { cs } = filtrado();
-  anunciar(plural(cs.length, 'compra', 'compras') + ', ' + brl(resumo(cs.flatMap((c) => c.itens)).total));
+  anunciar(plural(cs.length, 'compra', 'compras') + ', ' + textoTotal(cs.flatMap((c) => c.itens)).replace('Sem', 'sem'));
   depois(() => { const a = document.activeElement; if (!a || a === document.body) focarTela($('#indice [data-k=fper]')); });
 }
 

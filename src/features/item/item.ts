@@ -3,7 +3,7 @@ import { S, agendarRasc, aplicar, comDesfazer, depois, emit, gravarRasc } from '
 import { $, abrir, aoTentarFechar, fechar, sair, tentarFechar } from '@/app/navegacao';
 import { navegar, pilha, semFolhas } from '@/app/rota';
 import type { Ctx, F1 } from '@/app/folhas';
-import { lerF1, rascunhoDe, type Rascunho } from './lib/item';
+import { avisoPouco, lerF1, poucoDemais, rascunhoDe, type Rascunho } from './lib/item';
 import { confirmados, muitoDiferente, porMedida, renovarEstimados, textoMedida } from '@/shared/lib/calc';
 import { brl, chaveDe, limpo } from '@/shared/lib/format';
 import { acharOuCriar, ajustarAberta, itensDe, nomeItem, produto, registros, type Dados, type Item, type ItemCompra } from '@/shared/lib/model';
@@ -57,6 +57,7 @@ export async function salvarF1(mantido = false, depoisDe: (() => void) | null = 
       f.pergunta = `${porQuanto(novo)} é bem ${porMedida(novo).valor > porMedida(ref).valor ? 'mais' : 'menos'} que da última vez: ${porQuanto(ref)}.`;
       f.depois = depoisDe; emit(); depois(() => $('#folha-pe button')?.focus()); return;
     }
+    if (!ref && poucoDemais(v.preco)) { f.pergunta = avisoPouco(v.preco); f.depois = depoisDe; emit(); depois(() => $('#folha-pe button')?.focus()); return; }
   }
   const nome = limpo(f.r.nome);
   /* a name never used is a correction: the history follows; an existing name joins that product */

@@ -2,7 +2,7 @@ Descrição (About):
 Pegou? Riscaí. Lista de compras de mercado em português: anote em casa, risque com um toque no mercado, feche a compra e veja quanto gastou e o que subiu de preço. Compras avulsas, várias listas, backup e link para compartilhar. Sem conta e sem senha: tudo fica no aparelho. Instalável e funciona sem internet.
 
 Website:
-https://sawcunhaos.github.io/Riscai/
+https://riscai.sawcunhaos.com.br/
 
 Topics:
 lista-de-compras

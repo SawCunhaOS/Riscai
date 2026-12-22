@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { lerF1, milhar, numero, precoDigitado, rascunhoDe } from './item';
+import { avisoPouco, lerF1, milhar, numero, poucoDemais, precoDigitado, rascunhoDe } from './item';
 import { exemplo } from '@/shared/lib/exemplo';
 import { padrao, type Item } from '@/shared/lib/model';
 
 const item = (o: Partial<Item> = {}): Item => ({ ...padrao, id: 'i', listaId: 'l1', produtoId: 'p', status: 'pendente', ordem: 1, ...o });
 const ler = (r: Partial<ReturnType<typeof rascunhoDe>>, o = item()) => lerF1({ ...rascunhoDe(o, 'X'), ...r }, o, false);
+
+describe('preço baixo demais', () => {
+  it('5 digitado para cinco reais vira R$ 0,05: o app pergunta', () => {
+    expect([5, 49].every(poucoDemais)).toBe(true);
+    expect([0, 50, 500].some(poucoDemais)).toBe(false);
+    expect(avisoPouco(5).replace(/\u00a0/g, ' ')).toBe('R$ 0,05 é bem pouco. Para R$ 5,00, digite 500.');
+  });
+});
 
 describe('números digitados', () => {
   it('vírgula ou ponto decimal; texto não é número', () => {

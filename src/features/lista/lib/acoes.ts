@@ -8,10 +8,10 @@ import { nomeLivre, type ListaRecebida } from '@/features/compartilhar/lib/link'
 export interface EscolhaMercado { mercadoId: string | null; novo: string | null }
 export const resolverMercado = (d: Dados, s: EscolhaMercado) => s.novo != null ? (limpo(s.novo) ? acharOuCriar(d.mercados, s.novo).id : null) : s.mercadoId;
 
-/** Adds an item to a list, starting from the last purchase of that product. */
-export function anotar(d: Dados, listaId: string, nome: string, id = uid()) {
-  const p = acharOuCriar(d.produtos, nome);
-  d.itens.push({ id, listaId, produtoId: p.id, status: 'pendente', ordem: Math.max(0, ...d.itens.map((i) => i.ordem)) + 1, ...valoresIniciais(d, p.id) });
+/** Adds an item to a list, starting from the last purchase of that product. A typed quantity counts units, even of what was last bought by weight. */
+export function anotar(d: Dados, listaId: string, nome: string, id = uid(), qtd: number | null = null) {
+  const p = acharOuCriar(d.produtos, nome), v = valoresIniciais(d, p.id);
+  d.itens.push({ id, listaId, produtoId: p.id, status: 'pendente', ordem: Math.max(0, ...d.itens.map((i) => i.ordem)) + 1, ...(qtd == null ? v : v.modo === 'un' ? { ...v, qtdUn: qtd } : { ...padrao, qtdUn: qtd }) });
   return id;
 }
 

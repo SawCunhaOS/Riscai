@@ -12,14 +12,14 @@ export function linhaPreco(d: Dados, pid: string, cs: Compra[], m: string | null
   const at = va.atual;
   const p: LinhaPreco = { pid, nome: produto(d, pid).nome, va, n, gasto: resumo(vs).total, qtd: textoQuantidades(quantidade(vs)), classe: 'neutro', curto: '', dif: '', pct: null, preco: '', nomeAc: '', mini: [] };
   if (!at) p.curto = 'sem preço certo';
-  else if (va.tipo === 'nenhuma') p.curto = '1ª compra';
+  else if (va.tipo === 'nenhuma') p.curto = regs.length > 1 ? '1 preço confirmado' : '1ª compra'; // the others were closed with an estimate or no price
   else if (va.tipo === 'outro_mercado') p.curto = 'Outro mercado';
   else if (!va.ok) p.curto = 'Sem comparação';
   else if (!va.dir) { p.curto = 'Preço igual'; p.pct = 0; }
   else { p.classe = va.dir > 0 ? 'subiu' : 'caiu'; p.pct = va.pct; p.curto = (va.dir > 0 ? 'Subiu ' : 'Caiu ') + textoPct(va.pct); p.dif = (Math.abs(va.dif) < .5 ? 'menos de R$\u00a00,01' : brl(Math.abs(va.dif))) + sufixo(medida(at).tipo); }
   p.preco = at ? textoPorMedida(at) : 'sem preço';
   const fr = fraseVariacao(va, (id) => nomeMercado(d, id));
-  p.nomeAc = p.nome + '. ' + (fr ? fr.titulo + (va.tipo === 'mesmo_mercado' ? ', no ' + nomeMercado(d, at?.mercadoId) : '') : at ? 'Primeira compra com preço' : 'Sem preço confirmado') + '. ' + (at ? 'Último preço ' + p.preco + '. ' : '') + p.qtd + ' em ' + plural(p.n, 'compra', 'compras') + '.';
+  p.nomeAc = p.nome + '. ' + (fr ? fr.titulo + (va.tipo === 'mesmo_mercado' ? ', no ' + nomeMercado(d, at?.mercadoId) : '') : at ? regs.length > 1 ? 'Só um preço confirmado' : 'Primeira compra com preço' : 'Sem preço confirmado') + '. ' + (at ? 'Último preço ' + p.preco + '. ' : '') + p.qtd + ' em ' + plural(p.n, 'compra', 'compras') + '.';
   p.mini = at && at.mercadoId ? confirmados(regs).filter((r) => r.mercadoId === at.mercadoId && medida(r).tipo === medida(at).tipo).map((r) => ({ x: paraData(r.data).getTime(), v: porMedida(r).valor })).reverse() : [];
   return p;
 }

@@ -59,6 +59,17 @@ describe('preços', () => {
     expect(l.curto).toBe('1ª compra');
     expect(l.qtd + ' em ' + l.n).toBe('2 kg em 1');
   });
+  it('comprado duas vezes, um preço só confirmado: não é "1ª compra"', () => {
+    const d = exemplo(), pid = d.produtos.find((p) => p.nome === 'Arroz')!.id; d.compras = d.compras.filter((c) => c.itens.some((i) => i.produtoId === pid)).slice(-2);
+    d.compras[1].itens.forEach((i) => { i.precoConf = false; });
+    const { cs, m } = filtrar(d, 'tudo', 'todos');
+    expect(linhaPreco(d, pid, cs, m).curto).toBe('1 preço confirmado');
+  });
+  it('mês só com itens sem preço não diz R$ 0,00', () => {
+    const d = exemplo(); d.compras.forEach((c) => c.itens.forEach((i) => { i.preco = null; i.precoConf = false; }));
+    const { cs, desde } = filtrar(d, 'tudo', 'todos'), s = serieMensal(cs, desde);
+    s.filter((x) => x.n).forEach((x) => { expect(fraseMes(s, x)).toContain('sem preço em'); expect(fraseMes(s, x)).not.toContain('0,00'); });
+  });
   it('C18: gráfico do óleo com 6 pontos, um vazado (estimado)', () => {
     const d = exemplo(), g = dadosGrafico(registros(d, d.produtos.find((p) => p.nome === 'Óleo')!.id))!;
     expect(g.pts).toHaveLength(6);

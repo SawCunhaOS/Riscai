@@ -8,6 +8,13 @@ O que mudou em cada versão. O app mostra este arquivo em Ajustes > Novidades, e
 - No cadastro, o botão e os campos ficam acima do teclado, e o aviso de nome só aparece depois de tentar continuar.
 - "Pôr preço" já abre com o cursor no preço.
 - "Adicionar" e "Registrar" mantêm o teclado aberto para o próximo item.
+- Anote com quantidade ou vários de uma vez: "2 leite" vira Leite, 2 un; "café, açúcar" vira dois itens. Se não era isso, toque em Desfazer.
+- Sugestões do que você já usou enquanto digita, e "Repor" continua na tela até você ir às compras.
+- Lista mais leve, com quantos itens faltam e quantos estão no carrinho.
+- Preço muito baixo pede confirmação: "5" é R$ 0,05, e para R$ 5,00 digite 500.
+- Compra sem preços mostra os itens, e não R$ 0,00. Em Preços, "1ª compra" só aparece na primeira mesmo.
+- Os avisos somem sozinhos; os de "Apagar tudo" e "Restaurar backup" ficam até você dispensar.
+- Boas-vindas inteiras na tela em celulares pequenos.
 - O botão de compartilhar é lido pelo leitor de tela.
 
 ## 1.0.0 (22/12/2026)
