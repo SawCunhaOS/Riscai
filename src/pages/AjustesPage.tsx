@@ -12,6 +12,7 @@ import { backupDosAjustes } from '@/features/exports/BackupFolhas';
 import { abrirF7, sairDoExemplo, verExemplo } from '@/features/welcome/exemplo';
 import { abrirVoce } from '@/features/welcome/AberturaFolha';
 import { nomeMercadoHabitual } from '@/features/welcome/lib/perfil';
+import { abrirNovidades } from '@/features/settings/Novidades';
 import { abrirF5 } from './ComprasPage';
 import { Cab } from './comum';
 
@@ -20,6 +21,8 @@ function Linha({ t, estado, fazer, k, seta = true, classe = '' }: { t: string; e
   return <button type="button" className={'aj' + classe} data-k={'aj-' + k} id={'aj-' + k} onClick={(e) => fazer(e.currentTarget)}>
     <span className="l1"><b>{t}</b>{estado && <small>{estado}</small>}</span>{seta && <Icone n="dir" />}</button>;
 }
+const REPO = 'https://github.com/SawCunhaOS/Riscai';
+const LINKS = [['Código no GitHub', 'github.com/SawCunhaOS/Riscai, licença Apache 2.0', REPO], ['Relatar erro ou dar ideia', 'Abre uma conversa pública no GitHub', REPO + '/issues']] as const;
 const Grupo = ({ t, children }: { t: string; children: ReactNode }) => <section className="grupo-aj"><div className="tit-grupo"><h2>{t}</h2></div><div className="grupo">{children}</div></section>;
 
 const abrirF6 = (o: HTMLElement) => tentarFechar(() => abrir({ tipo: 'f6', bk: null, erro: '', cola: '' }, o));
@@ -64,8 +67,13 @@ export function AjustesPage() {
       </Grupo>
       <section className="sobre"><Marca classe="m40 cor" />
         <div><h2>Riscaí</h2><p className="slogan">Pegou? Riscaí.</p><p className="apoio">{'Versão ' + __APP_VERSION__ + '.'}</p>
-          <p className="apoio">Sem conta e sem senha. Tudo fica só neste aparelho; quem limpar os dados do navegador apaga tudo. O backup não tem senha: quem tiver o arquivo lê suas compras.</p></div>
+          <p className="apoio">Sem conta e sem senha. Tudo fica só neste aparelho; quem limpar os dados do navegador apaga tudo. O backup não tem senha: quem tiver o arquivo lê suas compras.</p>
+          <p className="apoio dev">Desenvolvedor principal<br /><b>Samuel Gonçalves Cunha</b><br /><a href="https://github.com/SawCunhaOS" target="_blank" rel="noopener noreferrer">SawCunha Open System no GitHub</a></p></div>
       </section>
+      <div className="grupo links-sobre">
+        <Linha t="Novidades" estado={'Versão ' + __APP_VERSION__ + ': o que mudou'} fazer={abrirNovidades} k="novidades" />
+        {LINKS.map(([t, sub, href]) => <a key={href} className="aj" href={href} target="_blank" rel="noopener noreferrer"><span className="l1"><b>{t}</b><small>{sub}</small></span><Icone n="dir" /></a>)}
+      </div>
       {!ex && (tem || erro) && <div className="grupo apagar"><Linha t="Apagar tudo" estado={erro ? 'Começar do zero' : 'Listas, compras, preços e seu nome'} fazer={abrirApagar} k="apagar" seta={false} classe=" perigo" /></div>}
     </div>
   );

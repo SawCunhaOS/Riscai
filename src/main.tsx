@@ -10,6 +10,8 @@ import { boot } from '@/shared/lib/storage';
 import { lerTema, pintarTema } from '@/features/settings/tema';
 import { retomarF1 } from '@/features/item/item';
 import { abrirF7 } from '@/features/welcome/exemplo';
+import { temNovidade } from '@/shared/lib/changelog';
+import { temDados, type Dados } from '@/shared/lib/model';
 import '@/features/install/install'; // listens for the install offer from the first moment
 import '@/shared/styles/index.css';
 
@@ -27,6 +29,9 @@ window.addEventListener('vite:preloadError', (e) => {
 // the saved data is read before the first render, so no screen ever shows an empty list by mistake
 void boot().then((b) => {
   iniciarDados(b);
+  // the update notice is decided once, on what was saved before this visit: a new user never sees it
+  let proprio: Dados | null = null; try { proprio = JSON.parse(b.textos.proprio ?? 'null') as Dados | null; } catch { /* unreadable: no notice */ }
+  temNovidade(!!proprio && typeof proprio === 'object' && Array.isArray(proprio.itens) && Array.isArray(proprio.compras) && Array.isArray(proprio.listas) && (!!proprio.perfil || temDados(proprio)));
   S.tema = lerTema(); pintarTema();
   quandoMudarFora(() => { if (conferirFolhaFora()) avisar('Esse item saiu em outra aba.'); });
   ligarRota(router, mostrarPilha, voltarNaFolha);

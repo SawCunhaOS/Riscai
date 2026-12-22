@@ -17,7 +17,7 @@ export interface F7 extends Base { tipo: 'f7'; primeira: boolean; passo: 1 | 2 |
 /** Ajustes > Você: name and usual market. */
 export interface Voce extends Base { tipo: 'voce'; nome: string; mercado: string; erro: string; falhou?: boolean }
 export interface Apagar extends Base { tipo: 'apagar'; falhou?: boolean }
-export type Folha = F1 | F2 | F5 | F6 | F7 | Voce | Apagar | (Base & { tipo: 'f3' | 'f4' | 'sair' | 'conteudo' });
+export type Folha = F1 | F2 | F5 | F6 | F7 | Voce | Apagar | (Base & { tipo: 'f3' | 'f4' | 'sair' | 'conteudo' | 'novidades' });
 
 /** Sheets that fill the side column on a computer instead of covering the screen. */
 export const PAINEL = ['f1', 'f2', 'f4', 'f5'];

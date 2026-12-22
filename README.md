@@ -27,7 +27,7 @@ Sem conta e sem senha: tudo fica só no aparelho da pessoa, no navegador, e nada
 | **Avulsas** | Compra de um item sem lista (pão, gelo), com preço e mercado opcionais. Entra em Compras e em Preços. |
 | **Compras** | Quanto gastou no período, em colunas por mês; filtros de período e mercado; compras agrupadas por mês; detalhe com correção de preço, mercado e data, e exclusão. Exportar planilha CSV ou resumo em texto. |
 | **Preços e histórico do item** | Cada item com o último preço por quilo, litro ou unidade e quanto subiu ou caiu no mesmo mercado (compra sem mercado se compara com compra sem mercado); minigráfico com 4 preços ou mais; busca e ordem. O histórico do item mostra o gráfico de preço, quanto você compra e cada compra. |
-| **Ajustes** | Você (nome e mercado de costume); tema claro, escuro ou automático; instalar; exportar; backup e restauração (com os números dos dois lados antes de trocar); Como funciona; dados de exemplo separados dos seus; sobre e privacidade; Apagar tudo, com Desfazer. |
+| **Ajustes** | Você (nome e mercado de costume); tema claro, escuro ou automático; instalar; exportar; backup e restauração (com os números dos dois lados antes de trocar); Como funciona; dados de exemplo separados dos seus; sobre (desenvolvedor, código no GitHub, relatar erro e as novidades de cada versão) e privacidade; Apagar tudo, com Desfazer. |
 
 Três layouts, só por CSS: celular (abas embaixo, formulários que sobem de baixo), tablet a partir de 720 px (abas no topo, lista e carrinho lado a lado; índice e detalhe lado a lado a partir de 960 px) e computador a partir de 1200 px (menu e listas na lateral, carrinho e formulários na terceira coluna). Funciona com teclado, leitor de tela e zoom de 200%, com contraste AA nos modos claro e escuro.
 
@@ -109,7 +109,7 @@ GitHub Pages pelo GitHub Actions, no mesmo modelo do CuidadoTodoDia:
 - Todo merge numa `release/` vai sozinho para a `develop` (`sync-develop.yml`).
 - Uma vez, no GitHub: Settings > Pages > Source = **GitHub Actions**; para o fluxo completo, a chave de deploy no secret `RELEASE_DEPLOY_KEY` e o ruleset que só deixa essa chave apagar `release/**`.
 
-A versão mostrada em Ajustes vem do `package.json`.
+A versão mostrada em Ajustes vem do `package.json`. Toda versão nova precisa do seu trecho no [`CHANGELOG.md`](CHANGELOG.md): o app mostra em Ajustes > Novidades (e avisa na Lista, uma vez, quem já usava), e a publicação usa o mesmo trecho nas notas do [Release](https://github.com/SawCunhaOS/Riscai/releases). Um teste confere que a versão está escrita lá.
 
 ## Tecnologia
 
@@ -117,7 +117,11 @@ A versão mostrada em Ajustes vem do `package.json`.
 - Dados em IndexedDB, com `localStorage` de reserva; sincronização entre abas por `BroadcastChannel`.
 - Gráficos em SVG próprio, sem biblioteca. Link de compartilhar com `lz-string`.
 - PWA: manifesto, ícones e service worker próprios.
-- Testes com Vitest (perfil e cadastro, totais, estimados, quilo, embalagem, variação de preço, fechar a compra, avulsas, colunas, gráficos, CSV, backup, link de compartilhar, datas e limites), ESLint com checagem de tipos e sem APIs depreciadas, e a interface conferida no Chrome com Playwright em 390, 820 e 1440 px, claro e escuro.
+- Testes com Vitest (novidades por versão, perfil e cadastro, totais, estimados, quilo, embalagem, variação de preço, fechar a compra, avulsas, colunas, gráficos, CSV, backup, link de compartilhar, datas e limites), ESLint com checagem de tipos e sem APIs depreciadas, e a interface conferida no Chrome com Playwright em 390, 820 e 1440 px, claro e escuro.
+
+## Quem faz
+
+Desenvolvedor principal: **Samuel Gonçalves Cunha**, no [SawCunha Open System](https://github.com/SawCunhaOS). Erros e ideias: [Issues](https://github.com/SawCunhaOS/Riscai/issues).
 
 ## Licença
 

@@ -1,6 +1,11 @@
 {
   "name": "riscai",
   "private": true,
+  "description": "Pegou? Riscaí. Lista de compras de mercado: anote, risque no mercado e veja quanto gastou e o que subiu. Sem conta e sem senha.",
+  "homepage": "https://sawcunhaos.github.io/Riscai/",
+  "license": "Apache-2.0",
+  "author": "Samuel Gonçalves Cunha",
+  "repository": "github:SawCunhaOS/Riscai",
   "version": "1.0.0",
   "type": "module",
   "scripts": {

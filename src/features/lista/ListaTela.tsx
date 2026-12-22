@@ -10,6 +10,7 @@ import { comprasOrd, itensDe, lista, nomeItem, produto, type Item, type Status }
 import { abrirF1 } from '@/features/item/item';
 import { abrirF2 } from '@/features/fechar/fechar';
 import { FaixaNome } from '@/features/welcome/AberturaFolha';
+import { FaixaNovidades } from '@/features/settings/Novidades';
 import { nomeCurto } from '@/features/welcome/lib/perfil';
 import { adicionar, alternar, limparListasUI, linhas, mudarCampo, textoCampo } from './lista';
 
@@ -75,6 +76,7 @@ export function Rolagem() {
       <div id="faixa-lista">{cel && !aviso && <Faixa />}</div>
       <section id="colA">
         <FaixaNome />
+        <FaixaNovidades />
         <div className="grupo-topo"><h2 id="h-comprar">A comprar</h2><span className="selo" id="selo" hidden={!(S.modo === 'exemplo' && cel && aviso)}>Dados de exemplo</span></div>
         <div id="vazioA"><Vazio its={its} pend={grupos.pendente.length} ne={grupos.nao_encontrado.length} noCar={noCar} /></div>
         <ul className="linhas" id="g-pendente" aria-labelledby="h-comprar">{grupos.pendente.map((i) => <Linha key={i.id} i={i} />)}</ul>

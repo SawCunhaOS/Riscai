@@ -49,3 +49,9 @@
   .abertura .passo-c .msg-erro{color:#FFE0DA}
 }
 @media (max-width:300px){.passo-c{padding-inline:12px}.uso li{gap:10px}.uso-ic{width:40px;height:40px}}
+
+/* ---------- sobre e novidades ---------- */
+.sobre .dev{margin-top:12px}.sobre .dev a{display:inline-flex;align-items:center;min-height:48px;color:var(--txt);text-underline-offset:3px}
+.links-sobre{margin-bottom:24px}.links-sobre a.aj{color:var(--txt);text-decoration:none}
+.versao+.versao{margin-top:24px}.versao h3{font-size:17px;font-weight:600}
+.novidades{margin-top:8px;padding-left:20px;list-style:disc;display:grid;gap:6px}
