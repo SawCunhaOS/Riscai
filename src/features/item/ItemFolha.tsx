@@ -4,9 +4,10 @@ import { $, sair } from '@/app/navegacao';
 import { Topo } from '@/app/FolhaHost';
 import type { F1 } from '@/app/folhas';
 import { Icone } from '@/shared/ui/Icon';
-import { brl, centavos, fmtKg } from '@/shared/lib/format';
+import { brl, centavos, fmtKg, plural } from '@/shared/lib/format';
 import { ehEstimado, textoPorMedida, totalItem } from '@/shared/lib/calc';
 import { registros, type Item, type Modo } from '@/shared/lib/model';
+import { textoQuanto } from '@/features/receitas/lib/receita';
 import { numero, precoDigitado, type UnEmb } from './lib/item';
 import { ler, mudarStatus, mudouF1, salvarF1, tirarDaCompra, tirarItem } from './item';
 
@@ -104,6 +105,8 @@ export function ItemFolha(_: { f: F1 }) {
         {erro('emb')}
         <p className="apoio" style={{ marginTop: 6 }}>Serve para comparar pacotes de tamanhos diferentes.</p>
       </details>}
+      {f.ctx.tipo === 'item' && !!(f.orig as Item).pede?.length && <div className="bloco"><h3>O que a receita pede</h3>
+        <ul>{(f.orig as Item).pede!.map((p, k) => <li key={k} className="pedido"><span>{p.nome}<small>{plural(p.porcoes, 'porção', 'porções')}</small></span><strong>{textoQuanto(p.qtd, p.med) || 'sem quantidade'}</strong></li>)}</ul></div>}
       <div className="acoes-item">
         {f.ctx.tipo === 'item'
           ? <>{(f.orig as Item).status === 'nao_encontrado'

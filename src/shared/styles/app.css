@@ -491,7 +491,7 @@ h3{font-size:17px;font-weight:600;margin:0}
   .menu{flex-direction:column}
   .menu a{padding:0 12px;gap:12px;justify-content:flex-start}
   .menu a::before{inset:2px 0}
-  #lateral{display:flex;flex-direction:column;grid-area:2/1/7/2;background:var(--fora);padding:348px 12px 12px;min-height:0;border-right:1px solid var(--fio)}
+  #lateral{display:flex;flex-direction:column;grid-area:2/1/7/2;background:var(--fora);padding:396px 12px 12px;min-height:0;border-right:1px solid var(--fio)}
   #lat-listas{flex:1;min-height:0;overflow-y:auto}
   #lat-listas h2{font-size:15px;font-weight:600;padding:0 12px 4px}
   #lateral .item-lista[data-atual] .abre{background:none}

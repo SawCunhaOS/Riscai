@@ -1,6 +1,6 @@
 // Example data ("Ver com dados de exemplo"): six months, two markets, the edge cases of the tests.
 import { chaveDe, diasAtras } from './format';
-import { acharOuCriar, novoEstado, padrao, type Dados, type Emb, type Item, type TipoEmb, type Valores } from './model';
+import { acharOuCriar, novoEstado, padrao, type Dados, type Emb, type Item, type Med, type TipoEmb, type Valores } from './model';
 
 export function exemplo(): Dados {
   const d = novoEstado(); d.exemplo = true;
@@ -43,5 +43,12 @@ export function exemploCompleto(): Dados {
   };
   d.mercados.push({ id: 'mP', nome: 'Padaria Exemplo', chave: 'padaria exemplo' });
   nova(38, 'Pão francês', 750, 'mP'); nova(24, 'Pão francês', 800, 'mP'); nova(17, 'Gelo', 1200); nova(9, 'Pão francês', 850, 'mP'); nova(3, 'Pilha AA', 1890); nova(1, 'Gelo', 1300);
+  const rec = (id: string, nome: string, porcoes: number, ings: [string, number | null, Med][], preparo: string) => ({ id, nome, porcoes, preparo, ingredientes: ings.map(([n, qtd, med], k) => ({ id: id + 'i' + k, nome: n, qtd, med })) });
+  d.receitas = [
+    rec('r1', 'Macarrão ao molho de tomate', 4, [['Macarrão', 500_000, 'g'], ['Tomate', 800_000, 'g'], ['Cebola', 1000, 'un'], ['Alho', 3000, 'dente'], ['Azeite', 2000, 'sopa'], ['Queijo ralado', 1000, 'pacote'], ['Sal', null, 'gosto']],
+      'Pique o tomate, a cebola e o alho.\nRefogue a cebola e o alho no azeite, junte o tomate e cozinhe por 20 minutos.\nCozinhe o macarrão em água com sal, escorra e misture ao molho.\nSirva com o queijo ralado.'),
+    rec('r2', 'Bolo de banana', 8, [['Banana', 4000, 'un'], ['Ovo', 3000, 'un'], ['Açúcar', 1000, 'xicara'], ['Óleo', 500, 'xicara'], ['Farinha de trigo', 2000, 'xicara'], ['Fermento em pó', 1000, 'sopa']],
+      'Bata a banana, os ovos, o açúcar e o óleo.\nMisture a farinha e, por último, o fermento.\nAsse em forno médio por 40 minutos.'),
+  ];
   return d;
 }

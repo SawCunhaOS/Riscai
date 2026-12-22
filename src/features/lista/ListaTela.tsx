@@ -12,6 +12,7 @@ import { abrirF2 } from '@/features/fechar/fechar';
 import { FaixaNome } from '@/features/welcome/AberturaFolha';
 import { FaixaNovidades } from '@/features/settings/Novidades';
 import { nomeCurto } from '@/features/welcome/lib/perfil';
+import { pedeJaContado, textoPede } from '@/features/receitas/lib/receita';
 import { lerQtd, sugestoes } from './lib/anotacao';
 import { adicionar, alternar, limparListasUI, linhas, mudarCampo, textoCampo } from './lista';
 
@@ -57,13 +58,13 @@ export function Campo() {
 }
 
 function Linha({ i }: { i: Item }) {
-  const nome = nomeItem(S.dados, i), pego = i.status === 'carrinho', umSo = i.modo === 'un' && i.qtdUn === 1 && !i.emb;
+  const nome = nomeItem(S.dados, i), pego = i.status === 'carrinho', umSo = i.modo === 'un' && i.qtdUn === 1 && !i.emb, pede = pedeJaContado(i) ? '' : textoPede(i.pede);
   return (
     <li className={'linha' + (pego ? ' pego' : '')} data-id={i.id} ref={(el) => { if (el) linhas.set(i.id, el); }}>
       <label className="marcar">
-        <input type="checkbox" checked={pego} aria-label={nome + ', ' + textoQtd(i)} onChange={() => void alternar(i.id)} />
+        <input type="checkbox" checked={pego} aria-label={nome + ', ' + textoQtd(i) + (pede ? ', ' + pede : '')} onChange={() => void alternar(i.id)} />
         <span className="bola"><Icone n="ok" /></span>
-        <span className="txts" aria-hidden="true"><span className="nome"><span>{nome}</span></span>{!umSo && <span className="meta">{textoMeta(i)}</span>}</span>
+        <span className="txts" aria-hidden="true"><span className="nome"><span>{nome}</span></span>{!umSo && <span className="meta">{textoMeta(i)}</span>}{pede && <span className="meta pede">{pede}</span>}</span>
       </label>
       <button type="button" className={'preco' + (i.preco == null ? ' sem' : ehEstimado(i) ? ' est' : '')}
         aria-label={i.preco == null ? (pego ? 'Pôr preço em ' : 'Preço e quantidade de ') + nome : 'Editar ' + nome + ', ' + (ehEstimado(i) ? 'estimado ' : '') + brl(totalItem(i) ?? 0)}

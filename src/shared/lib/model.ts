@@ -7,7 +7,15 @@ export interface Emb { tipo: TipoEmb; base: number }
 /** Quantity and price of an item. Money is always integer cents; weight is integer grams. */
 export interface Valores { modo: Modo; qtdUn: number; pesoG: number; pesoConf: boolean; emb: Emb | null; preco: number | null; precoConf: boolean }
 export type Status = 'pendente' | 'carrinho' | 'nao_encontrado';
-export interface Item extends Valores { id: string; listaId: string; produtoId: string; status: Status; ordem: number; marcadoEm?: number }
+/** Measures of an ingredient, as recipes write them. */
+export const MEDIDAS = ['un', 'g', 'kg', 'ml', 'L', 'xicara', 'sopa', 'cha', 'dente', 'lata', 'pacote', 'pitada', 'gosto'] as const;
+export type Med = (typeof MEDIDAS)[number];
+/** `qtd` in integer thousandths; null when the recipe gives none. */
+export interface Ingrediente { id: string; nome: string; qtd: number | null; med: Med }
+export interface Receita { id: string; nome: string; porcoes: number; ingredientes: Ingrediente[]; preparo: string }
+/** What a recipe asks of a list item, already scaled; the name stays even if the recipe is deleted. */
+export interface Pedido { receitaId: string; nome: string; porcoes: number; qtd: number | null; med: Med }
+export interface Item extends Valores { id: string; listaId: string; produtoId: string; status: Status; ordem: number; marcadoEm?: number; pede?: Pedido[] }
 export interface ItemCompra extends Valores { id: string; produtoId: string; nome: string }
 export interface Compra { id: string; listaId: string; listaNome: string; avulsa?: true; mercadoId: string | null; data: string; fechadaEm: number; itens: ItemCompra[] }
 export interface CompraAberta { id: string; data: string; avisoVistoEm: string | null }
@@ -15,7 +23,7 @@ export interface Lista { id: string; nome: string; ultimoMercadoId: string | nul
 export interface Nome { id: string; nome: string; chave: string }
 /** Who uses this device: the name typed at the opening and, optionally, the usual market. Never leaves the device except in a shared list. */
 export interface Perfil { nome: string; mercadoId?: string }
-export interface Dados { versao: 1; listaAtivaId: string; exemplo: boolean; listas: Lista[]; produtos: Nome[]; mercados: Nome[]; itens: Item[]; compras: Compra[]; perfil?: Perfil }
+export interface Dados { versao: 1; listaAtivaId: string; exemplo: boolean; listas: Lista[]; produtos: Nome[]; mercados: Nome[]; itens: Item[]; compras: Compra[]; perfil?: Perfil; receitas?: Receita[] }
 /** One purchase of a product, with the purchase it came from. */
 export interface Registro extends ItemCompra { compraId: string; data: string; fechadaEm: number; mercadoId: string | null }
 
@@ -43,7 +51,7 @@ export const origemCompra = (d: Dados, c: Compra) => c.avulsa ? 'Avulsa · ' + n
 export const registros = (d: Dados, pid: string): Registro[] => d.compras.flatMap((c) => c.itens.filter((i) => i.produtoId === pid).map((i) => ({ ...i, compraId: c.id, data: c.data, fechadaEm: c.fechadaEm, mercadoId: c.mercadoId })));
 export const recentes = (a: { data: string; fechadaEm: number }, b: { data: string; fechadaEm: number }) => b.data.localeCompare(a.data) || b.fechadaEm - a.fechadaEm;
 export const comprasOrd = (d: Dados) => [...d.compras].sort(recentes);
-export const temDados = (d: Dados) => d.itens.length > 0 || d.compras.length > 0 || d.listas.length > 1;
+export const temDados = (d: Dados) => d.itens.length > 0 || d.compras.length > 0 || d.listas.length > 1 || !!d.receitas?.length;
 
 /** Finds a product or market by its key, or creates it (mutates `col`). */
 export function acharOuCriar(col: Nome[], nome: string): Nome {

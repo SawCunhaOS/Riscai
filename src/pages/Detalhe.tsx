@@ -12,10 +12,11 @@ import { dadosGrafico, type PontoGrafico } from '@/features/precos/lib/precos';
 import { resolverMercado } from '@/features/lista/lib/acoes';
 import { abrirF1 } from '@/features/item/item';
 import { CampoData, SeletorMercado } from '@/features/fechar/Campos';
+import { DetReceita } from '@/features/receitas/DetReceita';
 import { detalheAtual } from './comum';
 
 const nm = (id: string | null | undefined) => nomeMercado(S.dados, id);
-const TitDet = ({ t }: { t: string }) => S.det.length ? <h1 className="tit" tabIndex={-1}>{t}</h1> : <h2 className="tit" tabIndex={-1}>{t}</h2>;
+export const TitDet = ({ t }: { t: string }) => S.det.length ? <h1 className="tit" tabIndex={-1}>{t}</h1> : <h2 className="tit" tabIndex={-1}>{t}</h2>;
 
 export function Detalhe() {
   const at = S.tela === 'lista' || S.tela === 'ajustes' || S.tela === 'recebida' ? null : detalheAtual();
@@ -27,7 +28,7 @@ export function Detalhe() {
       <FaixaCel />
       <div className={'det' + (volta ? '' : ' det-raiz')}>
         {volta && <div className="det-topo"><button type="button" className="btn-icone" data-k="volta" aria-label={'Voltar para ' + rotulo} onClick={() => tentarFechar(() => navegar(semFolhas(pilha()).slice(0, -1)))}><Icone n="volta" /><span>{rotulo}</span></button></div>}
-        {at.t === 'compra' ? <DetCompra key={at.id} id={at.id} /> : <DetProduto key={at.id} pid={at.id} />}
+        {at.t === 'compra' ? <DetCompra key={at.id} id={at.id} /> : at.t === 'receita' ? <DetReceita key={at.id} id={at.id} /> : <DetProduto key={at.id} pid={at.id} />}
       </div>
     </section>
   );

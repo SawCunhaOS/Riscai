@@ -9,9 +9,11 @@ import { decodificar } from '@/features/compartilhar/lib/link';
 import { salvarRecebida } from '@/features/lista/lib/acoes';
 import { linhas } from '@/features/lista/lista';
 import { zerarVista } from '@/features/welcome/exemplo';
+import { ReceitaRecebidaTela } from '@/features/receitas/ReceitaRecebida';
 import { Cab } from './comum';
 
 export function RecebidaPage() {
+  if (new URLSearchParams(buscaDaRota()).has('r')) return <ReceitaRecebidaTela />;
   const r = decodificar(new URLSearchParams(buscaDaRota()).get('l'));
   if (!r) return (
     <div className="ajustes">

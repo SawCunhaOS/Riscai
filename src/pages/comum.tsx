@@ -7,6 +7,7 @@ import { plural } from '@/shared/lib/format';
 import { textoTotal } from '@/shared/lib/calc';
 import { comprasOrd, nomeMercado } from '@/shared/lib/model';
 import { PERIODOS, filtrar, mercadosUsados, type Periodo } from '@/features/compras/lib/compras';
+import { receitasDe } from '@/features/receitas/lib/receita';
 import { linhasPrecos } from '@/features/precos/linhas';
 
 /** Header of a tab; with a detail beside it on a wide screen the detail holds the h1. */
@@ -19,6 +20,7 @@ export const Cab = ({ titulo, children }: { titulo: string; children?: ReactNode
 export function detalheAtual(): Det | null {
   const ultimo = S.det[S.det.length - 1]; if (ultimo) return ultimo;
   if (!mDuplo.matches) return null;
+  if (S.tela === 'receitas') { const r = receitasDe(S.dados)[0]; return r ? { t: 'receita', id: r.id } : null; }
   if (S.tela === 'avulsas') { const c = comprasOrd(S.dados).find((x) => x.avulsa); return c ? { t: 'compra', id: c.id } : null; }
   if (S.tela === 'compras') { if (!S.dados.compras.length) return null; const c = filtrado().cs[0]; return c ? { t: 'compra', id: c.id } : null; }
   if (S.tela === 'precos') { if (!S.dados.compras.length) return null; const l = linhasPrecos().ls[0]; return l ? { t: 'produto', id: l.pid } : null; }

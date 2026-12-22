@@ -1,5 +1,5 @@
 // What is on screen: the route stack turned into tab and detail, the sheets, and where focus goes.
-import { S, agendarRasc, avisar, depois, emit, gravarRasc, porPrefs } from './store';
+import { S, agendarRasc, avisar, depois, emit, gravarRasc, porPrefs, type Det } from './store';
 import { CHEIA, PAINEL, type Folha } from './folhas';
 import { ABAS, NOMES, corrigirPilha, navegar, pilha, semFolhas, type Aba, type Pilha } from './rota';
 import { nomeMercado, produto, registros, tituloCompra } from '@/shared/lib/model';
@@ -10,13 +10,13 @@ export const mTablet = matchMedia('(min-width:720px)'), mDuplo = matchMedia('(mi
 export const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- routes ---------- */
-const existe = (x: string) => x.startsWith('compra-') ? S.dados.compras.some((c) => c.id === x.slice(7)) : x.startsWith('item-') ? registros(S.dados, x.slice(5)).length > 0 : true;
-export const abaDe = (p: Pilha): Aba | 'recebida' => p[1] === 'recebida' ? 'recebida' : (ABAS as readonly string[]).includes(p[1]) ? p[1] as Aba : !p[1] ? 'lista' : p[1].startsWith('compra-') ? 'compras' : 'precos';
+const existe = (x: string) => x.startsWith('compra-') ? S.dados.compras.some((c) => c.id === x.slice(7)) : x.startsWith('receita-') ? !!S.dados.receitas?.some((r) => r.id === x.slice(8)) : x.startsWith('item-') ? registros(S.dados, x.slice(5)).length > 0 : true;
+export const abaDe = (p: Pilha): Aba | 'recebida' => p[1] === 'recebida' ? 'recebida' : (ABAS as readonly string[]).includes(p[1]) ? p[1] as Aba : !p[1] ? 'lista' : p[1].startsWith('compra-') ? 'compras' : p[1].startsWith('receita-') ? 'receitas' : 'precos';
 function derivar(p: Pilha) {
   S.tela = abaDe(p);
-  S.det = p.filter((x) => /^(compra|item)-/.test(x)).map((x) => x.startsWith('compra-') ? { t: 'compra' as const, id: x.slice(7) } : { t: 'produto' as const, id: x.slice(5) });
+  S.det = p.filter((x) => /^(compra|item|receita)-/.test(x)).map((x) => x.startsWith('receita-') ? { t: 'receita' as const, id: x.slice(8) } : x.startsWith('compra-') ? { t: 'compra' as const, id: x.slice(7) } : { t: 'produto' as const, id: x.slice(5) });
 }
-export const rotaDe = (x: { t: 'compra' | 'produto'; id: string }) => (x.t === 'compra' ? 'compra-' : 'item-') + x.id;
+export const rotaDe = (x: Det) => ({ compra: 'compra-', produto: 'item-', receita: 'receita-' })[x.t] + x.id;
 
 /** What each route kept when left: scroll and the control with focus (data-k). */
 const vista: Record<string, { d?: number; i?: number; k?: string }> = {};
@@ -58,7 +58,7 @@ export function mostrarPilha(p: Pilha) {
       focarTela(alvo);
     }
   });
-  if (sumiu) avisar(sumiu.startsWith('compra-') ? 'Compra não encontrada.' : 'Item não encontrado.');
+  if (sumiu) avisar(sumiu.startsWith('compra-') ? 'Compra não encontrada.' : sumiu.startsWith('receita-') ? 'Receita não encontrada.' : 'Item não encontrado.');
 }
 
 export const rolador = () => mTablet.matches ? $('#colA') : $('#rolagem');
@@ -71,13 +71,13 @@ export const focarTela = (alvo?: HTMLElement | null) => { const n = alvo ?? titu
 
 export function titulo() {
   const x = S.det[S.det.length - 1], c = x && x.t === 'compra' ? S.dados.compras.find((y) => y.id === x.id) : undefined;
-  const t = c ? tituloCompra(S.dados, c) + ', ' + diaMes(c.data) : x ? produto(S.dados, x.id).nome : S.tela === 'recebida' ? 'Lista recebida' : NOMES[S.tela];
+  const t = c ? tituloCompra(S.dados, c) + ', ' + diaMes(c.data) : x?.t === 'receita' ? S.dados.receitas?.find((r) => r.id === x.id)?.nome ?? 'Receita' : x ? produto(S.dados, x.id).nome : S.tela === 'recebida' ? 'Lista recebida' : NOMES[S.tela];
   return t + ' · Riscaí';
 }
 export const nomeMerc = (id: string | null | undefined) => nomeMercado(S.dados, id);
 
 export const irPara = (tela: Aba) => tentarFechar(() => navegar(tela === 'lista' ? ['lista'] : ['lista', tela]));
-export const irDetalhe = (x: { t: 'compra' | 'produto'; id: string }, raiz = false) => tentarFechar(() => navegar([...(raiz ? ['lista', S.tela] : semFolhas(pilha())), rotaDe(x)]));
+export const irDetalhe = (x: Det, raiz = false) => tentarFechar(() => navegar([...(raiz ? ['lista', S.tela] : semFolhas(pilha())), rotaDe(x)]));
 
 /* ---------- sheets ---------- */
 let dialogo: HTMLDialogElement | null = null;
@@ -137,12 +137,13 @@ export function fechar(depoisDe?: (() => void) | null, devolver = true) {
   navegar(semFolhas(pilha()));
   depoisDe?.();
 }
-/** Closing asks first only where something typed would be lost (the item sheet). */
-let perguntarAoFechar: (f: Folha, depoisDe?: () => void) => boolean = () => false;
-export const aoTentarFechar = (f: typeof perguntarAoFechar) => { perguntarAoFechar = f; };
+/** Closing asks first only where something typed would be lost (the item and recipe sheets). */
+type Pergunta = (f: Folha, depoisDe?: () => void) => boolean;
+const perguntas: Pergunta[] = [];
+export const aoTentarFechar = (f: Pergunta) => { perguntas.push(f); };
 export function tentarFechar(depoisDe?: () => void) {
   const f = S.folha; if (!f) { depoisDe?.(); return; }
-  if (perguntarAoFechar(f, depoisDe)) return;
+  if (perguntas.some((p) => p(f, depoisDe))) return;
   if (f.tipo === 'f3') S.listasUI = { opcoes: null, renomear: null, criando: false, erro: '', texto: null };
   sair(depoisDe);
 }
@@ -176,4 +177,4 @@ export const voltarNaFolha = (destino: Pilha | null, seguir: () => void) => {
   if (umAtras) tentarFechar(); else tentarFechar(seguir);
 };
 /** Item sheet open with unsaved values asks; other sheets just close. */
-export const semPerder = (f: () => void) => S.folha?.tipo === 'f1' ? tentarFechar(f) : S.folha ? fechar(f, false) : f();
+export const semPerder = (f: () => void) => S.folha?.tipo === 'f1' || S.folha?.tipo === 'rec' ? tentarFechar(f) : S.folha ? fechar(f, false) : f();

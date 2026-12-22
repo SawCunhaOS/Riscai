@@ -1,7 +1,7 @@
 // The sheets (dialogs) of the app. One at a time; the item sheet can sit on top of "Fechar compra".
 import type { Lido } from '@/features/exports/lib/backup';
 import type { Erros, Rascunho } from '@/features/item/lib/item';
-import type { Item, ItemCompra, Modo } from '@/shared/lib/model';
+import type { Ingrediente, Item, ItemCompra, Med, Modo } from '@/shared/lib/model';
 
 interface Base { origemEl?: HTMLElement | null; sel?: string | null }
 export type Ctx = { tipo: 'item'; id: string } | { tipo: 'compra'; compraId: string; id: string };
@@ -17,7 +17,12 @@ export interface F7 extends Base { tipo: 'f7'; primeira: boolean; passo: 1 | 2 |
 /** Ajustes > Você: name and usual market. */
 export interface Voce extends Base { tipo: 'voce'; nome: string; mercado: string; erro: string; falhou?: boolean }
 export interface Apagar extends Base { tipo: 'apagar'; falhou?: boolean }
-export type Folha = F1 | F2 | F5 | F6 | F7 | Voce | Apagar | (Base & { tipo: 'f3' | 'f4' | 'sair' | 'conteudo' | 'novidades' });
+/** F4: sharing the active list, or a recipe. */
+export interface F4 extends Base { tipo: 'f4'; receitaId?: string }
+/** The recipe form. `linha` is the ingredient being written; `editando`, the one being changed. */
+export interface Rec extends Base { tipo: 'rec'; id: string | null; nome: string; porcoes: number; ings: Ingrediente[]; preparo: string; linha: { nome: string; qtd: string; med: Med }; editando: string | null;
+  erros: { nome?: string; ings?: string; linha?: string; salvar?: string }; base: string; pergunta: boolean; depois: (() => void) | null }
+export type Folha = F1 | F2 | F5 | F6 | F7 | Voce | Apagar | F4 | Rec | (Base & { tipo: 'f3' | 'sair' | 'conteudo' | 'novidades' });
 
 /** Sheets that fill the side column on a computer instead of covering the screen. */
 export const PAINEL = ['f1', 'f2', 'f4', 'f5'];

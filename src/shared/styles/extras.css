@@ -76,3 +76,43 @@
   .uso{gap:12px}.uso li{gap:12px}.uso-ic{width:40px;height:40px;border-radius:12px}
   .uso b{font-size:17px}.uso li>span:last-child{padding-top:0}.uso li>span:last-child>span{font-size:15px;line-height:1.3;margin-top:0}
 }
+
+/* ---------- receitas ---------- */
+.rec-grupo{margin-top:8px}.rec-grupo .ic{width:20px;height:20px;color:var(--txt2);flex:none}
+#detalhe[data-t=receita]{background:var(--sup)}
+.acoes-rec{display:flex;gap:4px 24px;margin:2px 0 8px}
+.porcoes{max-width:320px}
+.porcoes output{flex:1;text-align:center;font-weight:600;font-size:17px;white-space:nowrap}
+.porcoes button[aria-disabled=true]{opacity:.4}
+.rende{margin-top:8px}
+.tem{margin-top:4px}
+.tem .fica{min-height:52px;padding:6px 0}
+.tem li+li{border-top:1px solid var(--fio)}
+.tem .fica>span:first-of-type{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.tem .fica .st{text-align:right;padding-left:8px}
+.tem .fica:has(input:not(:checked)) span{color:var(--txt2);text-decoration:line-through}
+.levar{position:sticky;bottom:-32px;z-index:1;display:grid;gap:8px;margin:12px calc(-1*var(--mt)) 0;padding:12px var(--mt);background:var(--fora)}
+.levar .sel select{width:100%;background:var(--sup)}
+.levar .btn{min-height:52px}.levar .btn[aria-disabled=true]{background:none;color:var(--txt2);border:1.5px solid var(--cont)}
+#detalhe[data-t=receita] .levar+.sec{margin-top:24px}
+.preparo{white-space:pre-line;font-size:17px;line-height:1.5;overflow-wrap:anywhere}.preparo.dentro{padding:14px 16px}
+.meta.pede{display:block;color:var(--txt)}
+.pedido{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.pedido small{display:block;font-size:15px;color:var(--txt2)}.pedido strong{white-space:nowrap}
+.aj .qt{flex:none;color:var(--txt2);max-width:50%;text-align:right}
+.ings{margin:4px -8px 0}
+.ings li{display:flex;align-items:center;border-radius:12px}.ings li[data-ed]{background:var(--sel)}
+.ing-b{flex:1;min-width:0;display:flex;justify-content:space-between;gap:12px;text-align:left;padding:8px;min-height:48px;align-items:center;border-radius:12px}
+.ing-b b{font-weight:500;min-width:0;overflow-wrap:anywhere}.ing-b span{flex:none;font-size:15px;color:var(--txt2)}
+.ing-form label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.ing-form select{background:var(--sup);width:100%}
+.ing-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin-top:12px}.ing-par select{height:52px}
+.ing-form .fila{margin-top:12px}.ing-form .btn-2{background:var(--sup);min-height:48px}
+.ing-form .sugere{order:0;flex:none;margin:4px -16px 0}.ing-form .sugere button{background:var(--sup);padding:0 14px;min-height:44px}
+.ing-form input:disabled{background:var(--fora);border-style:dashed}
+textarea#rec-prep{width:100%;border:1.5px solid var(--cont);border-radius:12px;background:var(--sup);padding:12px 14px;font-size:17px;line-height:1.45;resize:vertical;display:block}
+.btn.largo{width:100%;min-height:52px}
+.menu a{min-width:0}
+@media (max-width:719px){.menu .cap{width:48px}}
+@media (max-width:374px){.rot-aba{font-size:12px}}
+@media (min-width:720px) and (max-width:899px){.menu a{padding:0 10px;gap:6px}.rot-aba{font-size:15px}}
+@media (max-height:680px){.levar{position:static}}

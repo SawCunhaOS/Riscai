@@ -8,8 +8,8 @@ import { gravar, gravarLocal, lerLocal, motorAtual, pedirPersistencia, testar, t
 import type { Folha } from './folhas';
 import type { Periodo } from '@/features/compras/lib/compras';
 
-export type Tela = 'lista' | 'avulsas' | 'compras' | 'precos' | 'ajustes' | 'recebida';
-export interface Det { t: 'compra' | 'produto'; id: string }
+export type Tela = 'lista' | 'receitas' | 'avulsas' | 'compras' | 'precos' | 'ajustes' | 'recebida';
+export interface Det { t: 'compra' | 'produto' | 'receita'; id: string }
 /** `fica`: undoing it brings back everything that was erased, so it waits to be dismissed. */
 export interface Toast { texto: string; rotulo?: string; acao?: () => void; fica?: boolean }
 export interface Prefs { modo?: 'proprio' | 'exemplo'; viu?: boolean; exemploMudou?: boolean; ultimoBackup?: string; faixaInstalar?: 'vista'; faixaNome?: 'vista' }

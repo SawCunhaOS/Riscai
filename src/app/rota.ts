@@ -5,21 +5,21 @@
 import { NavigationType, type DataRouter } from 'react-router';
 
 export type Pilha = string[];
-export const ABAS = ['lista', 'avulsas', 'compras', 'precos', 'ajustes'] as const;
+export const ABAS = ['lista', 'receitas', 'avulsas', 'compras', 'precos', 'ajustes'] as const;
 export type Aba = (typeof ABAS)[number];
-export const NOMES: Record<Aba, string> = { lista: 'Lista', avulsas: 'Avulsas', compras: 'Compras', precos: 'Preços', ajustes: 'Ajustes' };
+export const NOMES: Record<Aba, string> = { lista: 'Lista', receitas: 'Receitas', avulsas: 'Avulsas', compras: 'Compras', precos: 'Preços', ajustes: 'Ajustes' };
 interface Estado { app: 'rc'; p: Pilha; busca?: string }
 
 export const semFolhas = (p: Pilha) => p.filter((x) => !x.startsWith('f:'));
 const mesma = (a: Pilha, b: Pilha) => a.length === b.length && a.every((x, i) => x === b[i]);
-const DET = /^(compra|item)-[A-Za-z0-9-]+$/;
+const DET = /^(compra|item|receita)-[A-Za-z0-9-]+$/;
 const caminho = (p: Pilha) => { const b = semFolhas(p); return b.length <= 1 ? '/' : '/' + b.slice(1).join('/'); };
 
 /** Stack of an address typed or opened from a link; anything unknown falls back to the list. */
 export function pilhaDoCaminho(path: string): Pilha {
   const [aba, ...resto] = path.split('/').filter(Boolean);
   if (aba === 'recebida') return ['lista', 'recebida'];
-  if (!aba || aba === 'lista' || !(ABAS as readonly string[]).includes(aba)) return DET.test(aba ?? '') ? ['lista', aba.startsWith('compra') ? 'compras' : 'precos', aba] : ['lista'];
+  if (!aba || aba === 'lista' || !(ABAS as readonly string[]).includes(aba)) return DET.test(aba ?? '') ? ['lista', aba.startsWith('compra') ? 'compras' : aba.startsWith('receita') ? 'receitas' : 'precos', aba] : ['lista'];
   const k = resto.findIndex((x) => !DET.test(x));
   return ['lista', aba, ...(k < 0 ? resto : resto.slice(0, k))];
 }
@@ -66,6 +66,7 @@ export function ligarRota(r: DataRouter, mostrar: (p: Pilha) => void, voltarComF
     const st = s.location.state as Estado | null, meu = !!st && st.app === 'rc' && Array.isArray(st.p);
     const destino = meu ? st.p : pilhaDoCaminho(s.location.pathname);
     rota.real = meu ? st.p : [...rota.real, '?'];
+    rota.busca = s.location.search; // a received link opened with the app already open
     const seguir = () => navegar(semFolhas(destino));
     if (rota.pilha[rota.pilha.length - 1]?.startsWith('f:')) { aoVoltarComFolha(meu ? destino : null, seguir); agendar(); } // refused? the step comes back
     else seguir();
