@@ -104,7 +104,7 @@ function Indicador({ passo, total }: { passo: number; total: number }) {
 
 export function AberturaFolha(_: { f: F7 }) {
   const f = S.folha as F7, total = f.primeira ? 3 : 2, ultimo = f.passo === total;
-  const primario = f.passo === 3 ? <button type="submit" form="f7-form" className="btn-claro" id="f7-comecar">Começar minha lista</button>
+  const primario = f.passo === 3 ? <button key="comecar" type="submit" form="f7-form" className="btn-claro" id="f7-comecar">Começar minha lista</button>
     : ultimo ? <button type="button" className="btn-claro" id="f7-entendi" onClick={() => tentarFechar()}>Entendi</button>
       : <button type="button" className="btn-claro" id="f7-proximo" onClick={() => irPasso(f.passo + 1 as 2 | 3)}>Próximo</button>;
   return <>

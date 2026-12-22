@@ -2,6 +2,14 @@
 
 O que mudou em cada versão. O app mostra este arquivo em Ajustes > Novidades, e a publicação usa o trecho da versão nas notas da release.
 
+## 1.1.0 (22/12/2026)
+
+- O app abre mesmo com sinal fraco ou internet que não responde, como dentro do mercado.
+- No cadastro, o botão e os campos ficam acima do teclado, e o aviso de nome só aparece depois de tentar continuar.
+- "Pôr preço" já abre com o cursor no preço.
+- "Adicionar" e "Registrar" mantêm o teclado aberto para o próximo item.
+- O botão de compartilhar é lido pelo leitor de tela.
+
 ## 1.0.0 (22/12/2026)
 
 - Primeira versão: várias listas, anotar em casa e riscar com um toque no mercado.

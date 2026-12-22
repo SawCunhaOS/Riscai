@@ -26,7 +26,8 @@ export function mostrarLinha(id: string, destacar = false) {
 /** Writes an item down. A repeated name shows the one already there, with "Aumentar quantidade". */
 export async function adicionar(bruto: string, manterFoco = true) {
   const campo = $<HTMLInputElement>('#novo'), nome = limpo(bruto);
-  if (!nome) { if (manterFoco) campo?.focus(); return; }
+  if (manterFoco) campo?.focus(); // before saving: iOS only opens the keyboard inside the tap
+  if (!nome) return;
   const lid = lista(S.dados).id, rep = itensDe(S.dados).find((i) => produto(S.dados, i.produtoId).chave === chaveDe(nome));
   const limpar = () => { delete S.rasc.campo[lid]; gravarRasc(); emit(); };
   if (rep) {
@@ -43,7 +44,6 @@ export async function adicionar(bruto: string, manterFoco = true) {
     if (!ok) { S.erroSalvar = { tentar: () => { S.erroSalvar = null; void adicionar(nome); } }; emit(); }
     else { limpar(); depois(() => mostrarLinha(id)); anunciar(nome + ' anotado'); }
   }
-  if (manterFoco) campo?.focus();
 }
 
 /** One tap: in the cart or back. The row waits a second in place, so a quick sequence of taps never jumps under the finger. */

@@ -23,9 +23,10 @@ async function registrar() {
   if (a.erro || a.erroData) { if (a.erroData) a.mais = true; emit(); depois(() => $(a.erro ? (nome ? '#av-preco' : '#av-nome') : '#av-data')?.focus()); return; }
   const cid = uid(), dados = { nome, preco: a.preco, data: a.data, mercadoId: a.mercadoId, novo: a.novo };
   let usado: string | null = null;
+  $('#av-nome')?.focus(); // before saving: iOS only opens the keyboard inside the tap
   if (!await comDesfazer(nome + ' registrado.', (d) => { usado = registrarAvulsa(d, dados, cid, Date.now()); }, { calado: true })) { a.erro = 'Não deu para salvar. Tente de novo.'; emit(); return; }
   /* date and market stay for the next one: two things from the bakery are not chosen twice */
-  form = { ...nova(), data: dados.data, mercadoId: usado }; emit(); depois(() => $('#av-nome')?.focus());
+  form = { ...nova(), data: dados.data, mercadoId: usado }; emit();
 }
 
 function Formulario() {

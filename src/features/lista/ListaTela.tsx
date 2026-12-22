@@ -27,7 +27,7 @@ export function CabLista() {
           <span className="nome-fixo">{l.nome}</span>
         </h1>
       </div>
-      <button className="btn-icone" id="b-compartilhar" type="button" onClick={(e) => { const o = e.currentTarget; tentarFechar(() => abrir({ tipo: 'f4' }, o)); }}>
+      <button className="btn-icone" id="b-compartilhar" type="button" aria-label="Compartilhar lista" onClick={(e) => { const o = e.currentTarget; tentarFechar(() => abrir({ tipo: 'f4' }, o)); }}>
         <Icone n="enviar" /><span className="rotulo-largo">Compartilhar</span>
       </button>
     </div>

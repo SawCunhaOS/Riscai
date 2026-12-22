@@ -18,6 +18,7 @@ export function abrirF1(ctx: Ctx, origem?: HTMLElement | null, extra: Partial<F1
     const v = alvoF1(ctx); if (!v) return;
     const nome = ctx.tipo === 'item' ? nomeItem(S.dados, v as Item) : (v as ItemCompra).nome;
     abrir({ tipo: 'f1', ctx, nome, orig: v, r: extra.r ?? rascunhoDe(v, nome), base: JSON.stringify(rascunhoDe(v, nome)), erros: {}, guardado: {}, pergunta: null, depois: null, ...extra }, origem);
+    if (ctx.tipo === 'item' && v.preco == null && !extra.r) depois(() => $('#f1-preco')?.focus()); // "Pôr preço": straight to typing
   };
   const f = S.folha;
   if (f?.tipo === 'f1' && sujo(f)) { if (f.ctx.id === ctx.id) return; tentarFechar(() => fechar(ir, false)); }
