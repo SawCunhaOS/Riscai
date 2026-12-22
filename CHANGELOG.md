@@ -2,6 +2,16 @@
 
 O que mudou em cada versão. O app mostra este arquivo em Ajustes > Novidades, e a publicação usa o trecho da versão nas notas da release.
 
+## 1.2.0 (22/12/2026)
+
+- Receitas: guarde os ingredientes com a quantidade ("500 g", "1/2 xícara") e o modo de preparo.
+- Da receita para a lista: ajuste as porções, desmarque o que já tem e o resto vai para uma lista sua ou para uma lista nova.
+- Na lista, o item mostra o que a receita pede. O que já estava lá não entra duas vezes.
+- Em casa: o que você sempre tem já aparece desmarcado nas receitas, e o que comprou há pouco mostra há quantos dias.
+- "Acabou" manda o item para a lista com um toque.
+- Compartilhe a receita por link ou WhatsApp. O backup leva as receitas junto.
+- Um link recebido abre também quando o app já está aberto na mesma aba.
+
 ## 1.1.0 (22/12/2026)
 
 - O app abre mesmo com sinal fraco ou internet que não responde, como dentro do mercado.

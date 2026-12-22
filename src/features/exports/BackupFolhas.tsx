@@ -104,7 +104,7 @@ export function ApagarFolha(_: { f: Apagar }) {
     <Topo titulo="Apagar tudo deste aparelho?" />
     <div className="folha-corpo" id="folha-corpo">
       <p id="apagar-conta">{S.erroLeitura ? 'O que está salvo não pôde ser lido. Se apagar, você começa do zero.'
-        : 'Você vai perder ' + [plural(d.listas.length, 'lista', 'listas'), plural(d.itens.length, 'item', 'itens') + ' para comprar', plural(d.compras.length, 'compra', 'compras')].join(', ') + ' e ' + plural(n, 'preço', 'preços') + '.'}</p>
+        : 'Você vai perder ' + [plural(d.listas.length, 'lista', 'listas'), plural(d.itens.length, 'item', 'itens') + ' para comprar', plural(d.compras.length, 'compra', 'compras'), ...(d.receitas?.length ? [plural(d.receitas.length, 'receita', 'receitas')] : [])].join(', ') + ' e ' + plural(n, 'preço', 'preços') + '.'}</p>
       {S.prefs.exemploMudou && <p className="apoio" style={{ marginTop: 8 }}>As mudanças que você fez no exemplo também somem.</p>}
       <p className="apoio" style={{ marginTop: 8 }}>Dá para desfazer até a próxima mudança ou até fechar o app.</p>
       <div className="envio"><BaixarAqui id="apagar-bk" rotulo={S.erroLeitura ? 'Baixar o que está salvo' : 'Baixar backup antes'} /></div>

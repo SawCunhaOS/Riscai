@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import { router } from '@/app/router';
 import { S, avisar, emit, iniciarDados, quandoMudarFora } from '@/app/store';
-import { ligarRota, navegar, pilha } from '@/app/rota';
+import { ligarRota } from '@/app/rota';
 import { mostrarPilha, voltarNaFolha } from '@/app/navegacao';
 import { conferirFolhaFora } from '@/app/Layout';
-import { boot, gravarLocal, lerLocal } from '@/shared/lib/storage';
+import { boot } from '@/shared/lib/storage';
 import { lerTema, pintarTema } from '@/features/settings/tema';
 import { retomarF1 } from '@/features/item/item';
 import { abrirF7 } from '@/features/welcome/exemplo';
@@ -26,12 +26,6 @@ window.addEventListener('vite:preloadError', (e) => {
   location.reload();
 });
 
-// the prototype opens on the example data, at Receitas
-const estreia = !!import.meta.env.VITE_PROTOTIPO && !lerLocal('prefs');
-if (estreia) {
-  gravarLocal('prefs', { modo: 'exemplo', viu: true, faixaInstalar: 'vista' });
-}
-
 // the saved data is read before the first render, so no screen ever shows an empty list by mistake
 void boot().then((b) => {
   iniciarDados(b);
@@ -41,7 +35,6 @@ void boot().then((b) => {
   S.tema = lerTema(); pintarTema();
   quandoMudarFora(() => { if (conferirFolhaFora()) avisar('Esse item saiu em outra aba.'); });
   ligarRota(router, mostrarPilha, voltarNaFolha);
-  if (estreia && pilha().length === 1) navegar(['lista', 'receitas']);
   createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>);
   requestAnimationFrame(() => {
     if (S.primeira && S.tela !== 'recebida') abrirF7(true); else retomarF1();
@@ -49,6 +42,6 @@ void boot().then((b) => {
   });
 });
 
-if ('serviceWorker' in navigator && import.meta.env.PROD && !import.meta.env.VITE_PROTOTIPO) {
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
   navigator.serviceWorker.register('./sw.js').catch(() => { /* offline support is optional */ });
 }

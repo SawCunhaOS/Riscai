@@ -74,7 +74,7 @@ export function AjustesPage() {
         <Linha t="Novidades" estado={'Versão ' + __APP_VERSION__ + ': o que mudou'} fazer={abrirNovidades} k="novidades" />
         {LINKS.map(([t, sub, href]) => <a key={href} className="aj" href={href} target="_blank" rel="noopener noreferrer"><span className="l1"><b>{t}</b><small>{sub}</small></span><Icone n="dir" /></a>)}
       </div>
-      {!ex && (tem || erro) && <div className="grupo apagar"><Linha t="Apagar tudo" estado={erro ? 'Começar do zero' : 'Listas, compras, preços e seu nome'} fazer={abrirApagar} k="apagar" seta={false} classe=" perigo" /></div>}
+      {!ex && (tem || erro) && <div className="grupo apagar"><Linha t="Apagar tudo" estado={erro ? 'Começar do zero' : 'Listas, receitas, compras, preços e seu nome'} fazer={abrirApagar} k="apagar" seta={false} classe=" perigo" /></div>}
     </div>
   );
 }

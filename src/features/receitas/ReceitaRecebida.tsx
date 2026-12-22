@@ -13,7 +13,7 @@ export function ReceitaRecebidaTela() {
     <div className="fila"><button type="button" className="btn" onClick={() => navegar(['lista', 'receitas'])}>Ir para as minhas receitas</button></div></div></div>;
   const r = x.receita;
   const salvar = async () => {
-    if (noExemplo() && !import.meta.env.VITE_PROTOTIPO) { trocarModo('proprio'); zerarVista(); }
+    if (noExemplo()) { trocarModo('proprio'); zerarVista(); }
     const id = uid();
     if (await comDesfazer('Receita ' + r.nome + ' salva.', (d) => { salvarReceita(d, { ...r, id, nome: nomeLivre(r.nome, (d.receitas ?? []).map((y) => y.nome)) }); })) navegar(['lista', 'receitas', 'receita-' + id]);
   };

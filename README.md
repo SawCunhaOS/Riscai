@@ -24,6 +24,8 @@ Sem conta e sem senha: tudo fica só no aparelho da pessoa, no navegador, e nada
 | **Item** | Quantidade por unidade ou por quilo, tamanho da embalagem (para comparar por quilo, litro ou unidade), preço e total do item, "Não encontrei" e "Tirar da lista". |
 | **Fechar compra** | Mercado (vem o último da lista ou, na primeira vez, o mercado de costume do cadastro), data, preços estimados para conferir e o que faltou e continua na lista. O rascunho fica guardado. |
 | **Compartilhar e lista recebida** | Texto ("Lista de Ana: Compra do mês" e os itens por comprar) pelo menu de envio do aparelho ou pelo WhatsApp, e um link com a lista dentro do endereço. Quem abre vê "Enviada por Ana" e a lista, e escolhe **Salvar como lista minha** (nome repetido ganha "(2)") ou **Agora não**. Preços e mercado nunca vão. |
+| **Receitas** | Nome, porções, ingredientes um por vez (quantidade em número, vírgula ou fração, e medida) e modo de preparo opcional. Na receita, ajuste as porções, desmarque o que já tem em casa e ponha o resto numa lista existente ou numa nova com o nome da receita. O item medido entra com 1 un e o aviso "receita pede 500 g"; o contado entra com a quantidade; o que se compra por quilo entra com o peso. O que já está na lista só ganha o aviso. Compartilhar por texto ou link ("Receita recebida" > **Salvar nas minhas receitas**). |
+| **Em casa** | Dentro de Receitas, sem contar estoque: **Sempre tenho** (já aparece desmarcado nas receitas), **Comprado há pouco** (últimos 60 dias, vindo das compras) e **Acabou**, que manda o item para a lista atual e sai quando ele é comprado de novo. |
 | **Avulsas** | Compra de um item sem lista (pão, gelo), com preço e mercado opcionais. Entra em Compras e em Preços. |
 | **Compras** | Quanto gastou no período, em colunas por mês; filtros de período e mercado; compras agrupadas por mês; detalhe com correção de preço, mercado e data, e exclusão. Exportar planilha CSV ou resumo em texto. |
 | **Preços e histórico do item** | Cada item com o último preço por quilo, litro ou unidade e quanto subiu ou caiu no mesmo mercado (compra sem mercado se compara com compra sem mercado); minigráfico com 4 preços ou mais; busca e ordem. O histórico do item mostra o gráfico de preço, quanto você compra e cada compra. |
@@ -51,6 +53,11 @@ Capturas do app publicado, com dados de exemplo.
   <img src="docs/telas/celular-avulsas.png" alt="Avulsas" width="240">
 </p>
 <p>
+  <img src="docs/telas/celular-receita.png" alt="Receita: porções e ingredientes, com o que já tem em casa desmarcado" width="240">
+  <img src="docs/telas/celular-receita-nova.png" alt="Nova receita: um ingrediente por vez" width="240">
+  <img src="docs/telas/celular-em-casa.png" alt="Em casa: sempre tenho e comprado há pouco" width="240">
+</p>
+<p>
   <img src="docs/telas/celular-compras.png" alt="Compras" width="240">
   <img src="docs/telas/celular-precos.png" alt="Preços" width="240">
   <img src="docs/telas/celular-item.png" alt="Histórico do item" width="240">
@@ -71,6 +78,8 @@ Capturas do app publicado, com dados de exemplo.
 
 <img src="docs/telas/computador-lista.png" alt="Computador: listas na lateral, lista e carrinho" width="720">
 
+<img src="docs/telas/computador-receitas.png" alt="Computador: Receitas com a receita ao lado" width="720">
+
 <img src="docs/telas/computador-precos.png" alt="Computador: Preços com o histórico do item ao lado" width="720">
 
 ## Dados e privacidade
@@ -79,7 +88,7 @@ Capturas do app publicado, com dados de exemplo.
 - **Cadastro:** nome (obrigatório), nome da primeira lista e mercado de costume, guardados junto com as listas. Não há conta, senha, e-mail nem servidor. Dá para mudar em Ajustes > Você; Apagar tudo apaga também o nome.
 - **Proteção:** depois do primeiro dado salvo, o app pede ao navegador para não apagar os dados na limpeza automática (ele pode recusar). Uma mudança feita numa aba aparece nas outras. Dados que não abrem nunca são apagados nem substituídos: dá para baixá-los como estavam.
 - **Backup:** arquivo JSON (`formato: "lista-compras-backup"`, versão 1), o mesmo do protótipo: um backup feito no protótipo restaura no app. O nome do cadastro vai junto e é opcional na leitura. Ao restaurar, tudo é conferido campo a campo antes de substituir. O backup não tem senha: quem tiver o arquivo lê as compras.
-- **Link de compartilhar:** leva só o nome de quem enviou, o nome da lista e os itens por comprar com a quantidade, comprimidos no próprio endereço, depois do `#`, que não vai a servidor nenhum. Preços, mercados e histórico nunca saem do aparelho. É uma cópia: o que cada um marca não aparece para o outro.
+- **Link de compartilhar:** leva só o nome de quem enviou, o nome da lista e os itens por comprar com a quantidade, comprimidos no próprio endereço, depois do `#`, que não vai a servidor nenhum. O link de uma receita leva o nome de quem enviou e a receita. Preços, mercados e histórico nunca saem do aparelho. É uma cópia: o que cada um marca não aparece para o outro.
 - **Exportar:** CSV em UTF-8 com BOM, `;` e vírgula decimal, uma linha por item; células que começam com `=`, `+`, `-` ou `@` viram texto.
 - **LGPD:** os dados pessoais ficam só com a pessoa, no aparelho dela; nada é coletado, enviado ou compartilhado sem que ela mesma exporte, compartilhe ou baixe um backup.
 

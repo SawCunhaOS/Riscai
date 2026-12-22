@@ -43,7 +43,6 @@ function Envio({ titulo, assunto, texto, link, apoio, oque }: { titulo: string; 
       </div>
       <p className="link-ex" id="f4-link" ref={linkP}>{link}</p>
       <p className="apoio">{'Quem abrir o link vê a ' + oque + ' e pode salvar uma cópia no aparelho dele.'}</p>
-      {import.meta.env.VITE_PROTOTIPO && <button type="button" className="btn-txt" id="f4-ver" onClick={() => fechar(() => { setTimeout(() => { location.hash = link.split('#')[1]; }, 300); }, false)}>Ver como quem recebe (só no protótipo)</button>}
     </div>
     <div className="folha-pe" id="folha-pe" />
   </>;
