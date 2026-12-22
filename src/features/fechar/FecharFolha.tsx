@@ -5,7 +5,7 @@ import { fechar } from '@/app/navegacao';
 import { Topo } from '@/app/FolhaHost';
 import type { F2 } from '@/app/folhas';
 import { brl, dataLonga, hoje, plural } from '@/shared/lib/format';
-import { ehEstimado, resumo, textoPreco, textoResumo } from '@/shared/lib/calc';
+import { ehEstimado, resumo, textoPreco, textoResumo, tudoSemPreco } from '@/shared/lib/calc';
 import { itensDe, nomeItem } from '@/shared/lib/model';
 import { abrirF1 } from '@/features/item/item';
 import { CampoData, SeletorMercado } from './Campos';
@@ -45,7 +45,7 @@ export function FecharFolha(_: { f: F2 }) {
     <div className="folha-pe pe-barra" id="folha-pe">
       {f.erro && <p className="msg" role="alert">Não deu para salvar. O carrinho continua igual.</p>}
       <div className="pe-lin">
-        <div className="tot-txt"><strong id="f2-total">{brl(r.total)}</strong><span>{textoResumo(r) || plural(car.length, 'item', 'itens')}</span></div>
+        <div className="tot-txt"><strong id="f2-total">{tudoSemPreco(car) ? plural(car.length, 'item', 'itens') : brl(r.total)}</strong><span>{tudoSemPreco(car) ? 'sem preço' : textoResumo(r) || plural(car.length, 'item', 'itens')}</span></div>
         <button type="button" id="f2-ok" data-k="f2ok" onClick={() => void fecharCompra()}>{f.erro ? 'Tentar de novo' : 'Fechar compra'}</button>
       </div>
     </div>

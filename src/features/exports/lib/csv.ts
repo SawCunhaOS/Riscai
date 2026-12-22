@@ -1,6 +1,6 @@
 // Spreadsheet (CSV) and text summary of purchases. Pure functions.
-import { brl, dataCurta, maiuscula, nomeMes, plural } from '@/shared/lib/format';
-import { ehEstimado, resumo, textoAvisos, textoMedida, totalItem } from '@/shared/lib/calc';
+import { dataCurta, maiuscula, nomeMes, plural } from '@/shared/lib/format';
+import { ehEstimado, resumo, textoAvisos, textoMedida, textoTotal, totalItem } from '@/shared/lib/calc';
 import { nomeMercado, type Compra, type Dados } from '@/shared/lib/model';
 
 /** One cell: quoted when needed, and a leading = + - @ becomes text, so a spreadsheet never runs it as a formula. */
@@ -19,10 +19,11 @@ export function csvCompras(d: Dados, cs: Compra[]) {
   return '\uFEFF' + ls.map((l) => l.map(celula).join(';')).join('\r\n') + '\r\n';
 }
 
+const total = (cs: Compra[]) => textoTotal(cs.flatMap((c) => c.itens)).replace('Sem', 'sem');
 /** Text to send: total, then each month and its purchases. `escopo` names the filter ("3 meses · todos os mercados"). */
 export function textoResumoCompras(d: Dados, cs: Compra[], escopo: string, exemplo: boolean) {
   const r = resumo(cs.flatMap((c) => c.itens)), meses = [...new Set(cs.map((c) => c.data.slice(0, 7)))];
-  return [exemplo && 'Dados de exemplo', 'Compras: ' + escopo.toLowerCase().replace(' · ', ', '), 'Total: ' + brl(r.total) + ' em ' + plural(cs.length, 'compra', 'compras'), textoAvisos(r),
-    ...meses.flatMap((k) => { const v = cs.filter((c) => c.data.startsWith(k)); return ['', maiuscula(nomeMes(k)) + ': ' + brl(resumo(v.flatMap((c) => c.itens)).total), ...v.map((c) => '- ' + dataCurta(c.data) + ', ' + nomeMercado(d, c.mercadoId) + ': ' + brl(resumo(c.itens).total))]; })]
+  return [exemplo && 'Dados de exemplo', 'Compras: ' + escopo.toLowerCase().replace(' · ', ', '), 'Total: ' + total(cs) + ' em ' + plural(cs.length, 'compra', 'compras'), textoAvisos(r),
+    ...meses.flatMap((k) => { const v = cs.filter((c) => c.data.startsWith(k)); return ['', maiuscula(nomeMes(k)) + ': ' + total(v), ...v.map((c) => '- ' + dataCurta(c.data) + ', ' + nomeMercado(d, c.mercadoId) + ': ' + total([c]))]; })]
     .filter((x): x is string => x === '' ? true : !!x).filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').replace(/\u00a0/g, ' ');
 }

@@ -68,8 +68,13 @@ function CamposPerfil({ p, enviar, comLista }: { p: string; enviar: () => void; 
   </>;
 }
 
+/* a double tap on "Próximo" must not fall on the button of the next step, which shows up in the same place */
+let passoEm = 0;
+const cedo = () => Date.now() - passoEm < 350;
+const avancar = (n: 2 | 3) => { if (cedo()) return; passoEm = Date.now(); irPasso(n); };
+
 async function concluir() {
-  const f = S.folha; if (f?.tipo !== 'f7') return;
+  const f = S.folha; if (f?.tipo !== 'f7' || cedo()) return;
   f.erro = erroNome(f.nome); f.falhou = false;
   if (f.erro) { emit(); depois(() => $('#f7-nome')?.focus()); return; }
   const c = { nome: f.nome, lista: f.lista, mercado: f.mercado };
@@ -104,9 +109,9 @@ function Indicador({ passo, total }: { passo: number; total: number }) {
 
 export function AberturaFolha(_: { f: F7 }) {
   const f = S.folha as F7, total = f.primeira ? 3 : 2, ultimo = f.passo === total;
-  const primario = f.passo === 3 ? <button type="submit" form="f7-form" className="btn-claro" id="f7-comecar">Começar minha lista</button>
-    : ultimo ? <button type="button" className="btn-claro" id="f7-entendi" onClick={() => tentarFechar()}>Entendi</button>
-      : <button type="button" className="btn-claro" id="f7-proximo" onClick={() => irPasso(f.passo + 1 as 2 | 3)}>Próximo</button>;
+  const primario = f.passo === 3 ? <button key="comecar" type="submit" form="f7-form" className="btn-claro" id="f7-comecar">Começar minha lista</button>
+    : ultimo ? <button type="button" className="btn-claro" id="f7-entendi" onClick={() => { if (!cedo()) tentarFechar(); }}>Entendi</button>
+      : <button type="button" className="btn-claro" id="f7-proximo" onClick={() => avancar(f.passo + 1 as 2 | 3)}>Próximo</button>;
   return <>
     <div className="folha-topo" id="folha-topo">
       <Marca classe="m28" />

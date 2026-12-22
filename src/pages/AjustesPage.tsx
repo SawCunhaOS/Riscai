@@ -47,7 +47,7 @@ export function AjustesPage() {
       </Grupo>
       <Grupo t="No seu aparelho">
         {inst !== 'instalado' && (inst === 'pode' ? <Linha t="Instalar o Riscaí" estado="Abre direto da tela inicial." fazer={() => void instalar()} k="instalar" seta={false} /> : <Linha t="Instalar o Riscaí" estado={estadoInst[inst]} k="instalar" />)}
-        <Linha t="Sem internet" estado="Com o app aberto, funciona sem internet." />
+        <Linha t="Sem internet" estado="Depois da primeira visita, abre e funciona sem internet." />
       </Grupo>
       <Grupo t="Seus dados">
         {erro ? <>

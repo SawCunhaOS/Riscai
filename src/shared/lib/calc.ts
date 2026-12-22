@@ -16,6 +16,10 @@ export const resumo = (vs: Valores[]): Resumo => vs.reduce<Resumo>((r, v) => {
   return r;
 }, { total: 0, estimados: 0, semPreco: 0 });
 
+/** With no price at all, "R$ 0,00" would look free. */
+export const tudoSemPreco = (vs: Valores[]) => vs.length > 0 && vs.every((v) => v.preco == null);
+export const textoTotal = (vs: Valores[]) => tudoSemPreco(vs) ? 'Sem preço' : brl(resumo(vs).total);
+
 export const medida = (v: Valores): Medida => v.modo === 'kg' ? { tipo: 'massa', base: 1000 } : v.emb ?? { tipo: 'embalagem', base: 1 };
 const fator = (t: TipoMedida) => t === 'massa' || t === 'volume' ? 1000 : 1;
 export const sufixo = (t: TipoMedida) => t === 'massa' ? '/kg' : t === 'volume' ? '/L' : '/un';

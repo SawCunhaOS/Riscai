@@ -3,7 +3,7 @@ import { S, agendarRasc, aplicar, comDesfazer, depois, emit, gravarRasc } from '
 import { $, abrir, aoTentarFechar, fechar, sair, tentarFechar } from '@/app/navegacao';
 import { navegar, pilha, semFolhas } from '@/app/rota';
 import type { Ctx, F1 } from '@/app/folhas';
-import { lerF1, rascunhoDe, type Rascunho } from './lib/item';
+import { avisoPouco, lerF1, poucoDemais, rascunhoDe, type Rascunho } from './lib/item';
 import { confirmados, muitoDiferente, porMedida, renovarEstimados, textoMedida } from '@/shared/lib/calc';
 import { brl, chaveDe, limpo } from '@/shared/lib/format';
 import { acharOuCriar, ajustarAberta, itensDe, nomeItem, produto, registros, type Dados, type Item, type ItemCompra } from '@/shared/lib/model';
@@ -18,6 +18,7 @@ export function abrirF1(ctx: Ctx, origem?: HTMLElement | null, extra: Partial<F1
     const v = alvoF1(ctx); if (!v) return;
     const nome = ctx.tipo === 'item' ? nomeItem(S.dados, v as Item) : (v as ItemCompra).nome;
     abrir({ tipo: 'f1', ctx, nome, orig: v, r: extra.r ?? rascunhoDe(v, nome), base: JSON.stringify(rascunhoDe(v, nome)), erros: {}, guardado: {}, pergunta: null, depois: null, ...extra }, origem);
+    if (ctx.tipo === 'item' && v.preco == null && !extra.r) depois(() => $('#f1-preco')?.focus()); // "Pôr preço": straight to typing
   };
   const f = S.folha;
   if (f?.tipo === 'f1' && sujo(f)) { if (f.ctx.id === ctx.id) return; tentarFechar(() => fechar(ir, false)); }
@@ -56,6 +57,7 @@ export async function salvarF1(mantido = false, depoisDe: (() => void) | null = 
       f.pergunta = `${porQuanto(novo)} é bem ${porMedida(novo).valor > porMedida(ref).valor ? 'mais' : 'menos'} que da última vez: ${porQuanto(ref)}.`;
       f.depois = depoisDe; emit(); depois(() => $('#folha-pe button')?.focus()); return;
     }
+    if (!ref && poucoDemais(v.preco)) { f.pergunta = avisoPouco(v.preco); f.depois = depoisDe; emit(); depois(() => $('#folha-pe button')?.focus()); return; }
   }
   const nome = limpo(f.r.nome);
   /* a name never used is a correction: the history follows; an existing name joins that product */

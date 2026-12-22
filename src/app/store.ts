@@ -10,7 +10,8 @@ import type { Periodo } from '@/features/compras/lib/compras';
 
 export type Tela = 'lista' | 'avulsas' | 'compras' | 'precos' | 'ajustes' | 'recebida';
 export interface Det { t: 'compra' | 'produto'; id: string }
-export interface Toast { texto: string; rotulo?: string; acao?: () => void }
+/** `fica`: undoing it brings back everything that was erased, so it waits to be dismissed. */
+export interface Toast { texto: string; rotulo?: string; acao?: () => void; fica?: boolean }
 export interface Prefs { modo?: 'proprio' | 'exemplo'; viu?: boolean; exemploMudou?: boolean; ultimoBackup?: string; faixaInstalar?: 'vista'; faixaNome?: 'vista' }
 export interface Rascunhos { campo: Record<string, string>; f1: { ctx: unknown; r: unknown } | null; f2: Record<string, { compraId: string; data: string; mercadoId: string | null; novo: string | null; tirar: string[] }>; rolagem: Record<string, number> }
 export type Tema = 'auto' | 'claro' | 'escuro';
@@ -70,7 +71,7 @@ export function anunciar(t: string, espera = 50) {
   clearTimeout(tAnuncio); S.anuncio = ''; emit();
   tAnuncio = window.setTimeout(() => { S.anuncio = t; emit(); }, espera);
 }
-export function avisar(texto: string, rotulo?: string, acao?: () => void) { S.toast = { texto, rotulo, acao }; emit(); anunciar(texto); }
+export function avisar(texto: string, rotulo?: string, acao?: () => void, fica = false) { S.toast = { texto, rotulo, acao, fica }; emit(); anunciar(texto); }
 
 /* ---------- preferences and drafts ---------- */
 export const noExemplo = () => S.modo === 'exemplo';
@@ -183,7 +184,7 @@ export function trocarTudo(novo: Dados, texto: string, aoTrocar: () => void, { c
         } catch { avisar('Não deu para desfazer. Nada mudou.'); return; }
         por(antes, rascAntes, eraErro); anunciar('Desfeito');
       });
-    });
+    }, true);
     return true;
   });
 }

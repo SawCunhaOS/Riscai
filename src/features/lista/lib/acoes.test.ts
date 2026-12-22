@@ -15,6 +15,11 @@ describe('lista', () => {
     const idB = anotar(d, 'l1', 'Bolacha'), novo = d.itens.find((x) => x.id === idB);
     expect(novo).toMatchObject({ preco: null, qtdUn: 1, modo: 'un' });
   });
+  it('quantidade digitada: em unidades, com o último preço; o que era por quilo volta a unidade sem preço', () => {
+    const d = exemplo(), id = anotar(d, 'l1', 'Manteiga', 'x1', 3), kg = anotar(d, 'l1', 'Tomate', 'x2', 2);
+    expect(d.itens.find((i) => i.id === id)).toMatchObject({ modo: 'un', qtdUn: 3, preco: 690, precoConf: false });
+    expect(d.itens.find((i) => i.id === kg)).toMatchObject({ modo: 'un', qtdUn: 2, preco: null });
+  });
   it('marcar abre a compra; desmarcar tudo fecha (C9)', () => {
     const d = exemplo();
     marcar(d, 'i1', true, 5, false);

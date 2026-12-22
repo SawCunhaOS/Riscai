@@ -1,6 +1,6 @@
 // The app shell: one grid that becomes phone, tablet and computer by CSS alone (as the prototype).
 import { useEffect, useLayoutEffect, type MouseEvent } from 'react';
-import { S, anunciar, emit, gravarRasc, grupoVisual, rodarDepois, useApp } from './store';
+import { S, anunciar, emit, gravarRasc, grupoVisual, rodarDepois, useApp, type Toast } from './store';
 import { itensDe } from '@/shared/lib/model';
 import { $, guardarRolagem, fechandoAgora, focarTela, irPara, mDuplo, mLargo, mTablet, mostrarFolha, podar, reabrirFolha, reduzido, rolador, tentarFechar, titulo, tituloVisivel, fechar } from './navegacao';
 import { ABAS, NOMES, type Aba } from './rota';
@@ -24,6 +24,7 @@ export function Layout() {
   // focus and scroll that wait for this render
   useLayoutEffect(() => { document.title = titulo(); rodarDepois(); });
   useEventos();
+  useSumir(t);
   const clicarMenu = (e: MouseEvent<HTMLElement>) => {
     const b = (e.target as HTMLElement).closest<HTMLAnchorElement>('a'); if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); const tela = b.dataset.tela as Aba;
@@ -80,6 +81,21 @@ export function Faixa() {
   return <div className="faixa"><span>Dados de exemplo</span><button type="button" data-k="sair-ex" onClick={(e) => sairDoExemplo(e.currentTarget)}>Sair do exemplo</button></div>;
 }
 export const FaixaCel = () => mTablet.matches ? null : <Faixa />;
+
+/** The notice leaves by itself: 10 s with an action, 5 s without. It waits while it has focus or the pointer, and while the app is hidden. */
+function useSumir(t: Toast | null) {
+  useEffect(() => {
+    if (!t || t.fica) return;
+    let id = 0;
+    const tentar = () => {
+      const n = $('#toast');
+      if (document.hidden || n?.matches(':focus-within') || (matchMedia('(hover:hover)').matches && n?.matches(':hover'))) { id = window.setTimeout(tentar, 2000); return; }
+      if (S.toast === t) { S.toast = null; emit(); }
+    };
+    id = window.setTimeout(tentar, t.rotulo ? 10000 : 5000);
+    return () => clearTimeout(id);
+  }, [t]);
+}
 
 /** Window and media events, wired once. */
 function useEventos() {

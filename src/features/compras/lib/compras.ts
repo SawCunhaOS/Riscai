@@ -1,5 +1,5 @@
 // Spending by period and market, and the monthly series of the columns. Pure functions.
-import { resumo, type Resumo } from '@/shared/lib/calc';
+import { resumo, textoTotal, tudoSemPreco, type Resumo } from '@/shared/lib/calc';
 import { brl, dataCurta, diasAtras, hoje, maiuscula, nomeMes, plural } from '@/shared/lib/format';
 import { comprasOrd, type Compra, type Dados } from '@/shared/lib/model';
 
@@ -31,12 +31,13 @@ export function serieMensal(cs: Compra[], desde: string): Mes[] {
   return [...m.values()].map((x) => ({ ...x, n: x.compras.length, ...resumo(x.compras.flatMap((c) => c.itens)) }));
 }
 
+const semNada = (x: Mes) => tudoSemPreco(x.compras.flatMap((c) => c.itens));
 /** "Novembro: R$ 210,00, R$ 12,00 a mais que outubro." for the chosen column. */
 export function fraseMes(serie: Mes[], x: Mes) {
   const ant = serie[serie.indexOf(x) - 1];
-  let t = maiuscula(nomeMes(x.mes)) + (x.parcial ? ', ' + x.parcial : '') + ': ' + brl(x.total);
+  let t = maiuscula(nomeMes(x.mes)) + (x.parcial ? ', ' + x.parcial : '') + ': ' + textoTotal(x.compras.flatMap((c) => c.itens)).replace('Sem', 'sem');
   if (!x.n) t = maiuscula(nomeMes(x.mes)) + ': sem compras';
-  else if (!x.parcial && ant && !ant.parcial && ant.n) { const dd = x.total - ant.total; t += dd ? ', ' + brl(Math.abs(dd)) + (dd > 0 ? ' a mais que ' : ' a menos que ') + nomeMes(ant.mes) : ', igual a ' + nomeMes(ant.mes); }
+  else if (!x.parcial && ant && !ant.parcial && ant.n && !semNada(x) && !semNada(ant)) { const dd = x.total - ant.total; t += dd ? ', ' + brl(Math.abs(dd)) + (dd > 0 ? ' a mais que ' : ' a menos que ') + nomeMes(ant.mes) : ', igual a ' + nomeMes(ant.mes); }
   else t += ' em ' + plural(x.n, 'compra', 'compras');
-  return t + '.' + (x.estimados ? ' Inclui estimados.' : '') + (x.semPreco ? ' Falta preço em ' + plural(x.semPreco, 'item', 'itens') + '.' : '');
+  return t + '.' + (x.estimados ? ' Inclui estimados.' : '') + (x.semPreco && !semNada(x) ? ' Falta preço em ' + plural(x.semPreco, 'item', 'itens') + '.' : '');
 }
