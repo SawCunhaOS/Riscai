@@ -12,9 +12,12 @@ export interface F1 extends Base { tipo: 'f1'; ctx: Ctx; nome: string; orig: Ite
 export interface F2 extends Base { tipo: 'f2'; data: string; mercadoId: string | null; novo: string | null; tirar: Set<string>; aberto?: boolean; retomado?: boolean; erro?: boolean; erroData?: string }
 export interface F5 extends Base { tipo: 'f5'; tudo: boolean }
 export interface F6 extends Base { tipo: 'f6'; bk: Extract<Lido, { ok: true }> | null; erro: string; cola: string; falhou?: boolean }
-export interface F7 extends Base { tipo: 'f7'; primeira: boolean }
+/** F7: the opening. 1 what it is, 2 how to use, 3 the profile (first opening only). Typed values live here until saved. */
+export interface F7 extends Base { tipo: 'f7'; primeira: boolean; passo: 1 | 2 | 3; nome: string; lista: string; mercado: string; erro: string; falhou?: boolean }
+/** Ajustes > Você: name and usual market. */
+export interface Voce extends Base { tipo: 'voce'; nome: string; mercado: string; erro: string; falhou?: boolean }
 export interface Apagar extends Base { tipo: 'apagar'; falhou?: boolean }
-export type Folha = F1 | F2 | F5 | F6 | F7 | Apagar | (Base & { tipo: 'f3' | 'f4' | 'sair' | 'conteudo' });
+export type Folha = F1 | F2 | F5 | F6 | F7 | Voce | Apagar | (Base & { tipo: 'f3' | 'f4' | 'sair' | 'conteudo' });
 
 /** Sheets that fill the side column on a computer instead of covering the screen. */
 export const PAINEL = ['f1', 'f2', 'f4', 'f5'];

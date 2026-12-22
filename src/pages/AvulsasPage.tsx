@@ -8,12 +8,14 @@ import { comprasOrd, nomeMercado, tituloCompra } from '@/shared/lib/model';
 import { registrarAvulsa } from '@/features/lista/lib/acoes';
 import { CampoData, SeletorMercado, type EscolhaEditavel } from '@/features/fechar/Campos';
 import { precoDigitado } from '@/features/item/lib/item';
+import { mercadoHabitual } from '@/features/welcome/lib/perfil';
 import { Cab, abreLinha, atual } from './comum';
 
 interface FormAvulsa extends EscolhaEditavel { nome: string; preco: number | null; mais: boolean; erro: string }
 const nova = (): FormAvulsa => ({ nome: '', preco: null, data: hoje(), mercadoId: null, novo: null, aberto: false, mais: false, erro: '' });
-let form: FormAvulsa = nova();
-const av = () => form;
+/* made on first use (after the data is read): with no market used yet, the usual one from the profile */
+let form: FormAvulsa | null = null;
+const av = () => form ??= { ...nova(), mercadoId: mercadoHabitual(S.dados) };
 
 async function registrar() {
   const a = av(), nome = limpo(a.nome); a.erroData = validarData(a.data);

@@ -11,7 +11,7 @@ import type { Periodo } from '@/features/compras/lib/compras';
 export type Tela = 'lista' | 'avulsas' | 'compras' | 'precos' | 'ajustes' | 'recebida';
 export interface Det { t: 'compra' | 'produto'; id: string }
 export interface Toast { texto: string; rotulo?: string; acao?: () => void }
-export interface Prefs { modo?: 'proprio' | 'exemplo'; viu?: boolean; exemploMudou?: boolean; ultimoBackup?: string; faixaInstalar?: 'vista' }
+export interface Prefs { modo?: 'proprio' | 'exemplo'; viu?: boolean; exemploMudou?: boolean; ultimoBackup?: string; faixaInstalar?: 'vista'; faixaNome?: 'vista' }
 export interface Rascunhos { campo: Record<string, string>; f1: { ctx: unknown; r: unknown } | null; f2: Record<string, { compraId: string; data: string; mercadoId: string | null; novo: string | null; tirar: string[] }>; rolagem: Record<string, number> }
 export type Tema = 'auto' | 'claro' | 'escuro';
 
@@ -95,7 +95,8 @@ export function carregar() {
   if (valido(d)) S.dados = d;
   else if (noExemplo()) { S.dados = S.cofreOk ? exemploCompleto() : memoria.exemplo ?? exemploCompleto(); void salvarTexto('exemplo', JSON.stringify(S.dados)).catch(() => undefined); }
   else { S.erroLeitura = cru != null; S.dados = S.cofreOk ? novoEstado() : memoria.proprio ?? novoEstado(); }
-  S.primeira = !noExemplo() && cru == null && !S.prefs.viu && !temDados(S.dados);
+  /* the opening with the profile: nothing of one's own yet and no name. Saved data without a name never forces it (a band asks once). */
+  S.primeira = !noExemplo() && !S.erroLeitura && !S.dados.perfil && !temDados(S.dados) && (cru == null || !S.prefs.viu);
   const r = lerLocal<Rascunhos>(chaveRasc());
   S.rasc = r && typeof r === 'object' && r.campo ? { ...novoRasc(), ...r } : novoRasc();
 }

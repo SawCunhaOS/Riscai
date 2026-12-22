@@ -9,6 +9,8 @@ import { ehEstimado, resumo, textoMeta, textoPreco, textoQtd, textoResumo, total
 import { comprasOrd, itensDe, lista, nomeItem, produto, type Item, type Status } from '@/shared/lib/model';
 import { abrirF1 } from '@/features/item/item';
 import { abrirF2 } from '@/features/fechar/fechar';
+import { FaixaNome } from '@/features/welcome/AberturaFolha';
+import { nomeCurto } from '@/features/welcome/lib/perfil';
 import { adicionar, alternar, limparListasUI, linhas, mudarCampo, textoCampo } from './lista';
 
 export function CabLista() {
@@ -72,6 +74,7 @@ export function Rolagem() {
     <main id="rolagem" className="so-lista">
       <div id="faixa-lista">{cel && !aviso && <Faixa />}</div>
       <section id="colA">
+        <FaixaNome />
         <div className="grupo-topo"><h2 id="h-comprar">A comprar</h2><span className="selo" id="selo" hidden={!(S.modo === 'exemplo' && cel && aviso)}>Dados de exemplo</span></div>
         <div id="vazioA"><Vazio its={its} pend={grupos.pendente.length} ne={grupos.nao_encontrado.length} noCar={noCar} /></div>
         <ul className="linhas" id="g-pendente" aria-labelledby="h-comprar">{grupos.pendente.map((i) => <Linha key={i.id} i={i} />)}</ul>
@@ -95,7 +98,7 @@ function Vazio({ its, pend, ne, noCar }: { its: Item[]; pend: number; ne: number
     return (
       <div className="vazio inicio">
         <span className="bola" aria-hidden="true" />
-        <b>{repor.length ? 'Lista vazia.' : 'Sua lista está pronta.'}</b>
+        <b>{repor.length ? 'Lista vazia.' : (S.dados.perfil ? 'Oi, ' + nomeCurto(S.dados.perfil.nome) + '. ' : '') + 'Sua lista está pronta.'}</b>
         <p>Anote o que falta em casa. No mercado, toque no item para riscar.</p>
         {repor.length > 0 && <div className="repor"><p className="apoio">Repor o que você já comprou</p>
           <div className="fila">{repor.map((i) => { const n = produto(S.dados, i.produtoId).nome; return <button key={i.produtoId} type="button" onClick={() => void adicionar(n, false)}><Icone n="mais" />{n}</button>; })}</div></div>}

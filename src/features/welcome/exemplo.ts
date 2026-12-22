@@ -4,6 +4,7 @@ import { $, abrir, fechar, limparVista, tentarFechar } from '@/app/navegacao';
 import { navegar } from '@/app/rota';
 import { itensDe } from '@/shared/lib/model';
 import { linhas, limparListasUI } from '@/features/lista/lista';
+import { LISTA_PADRAO } from './lib/perfil';
 
 /** Back to a clean screen: filters, waiting rows, the lists panel and remembered scroll. */
 export function zerarVista() {
@@ -16,7 +17,8 @@ function irModo(m: 'proprio' | 'exemplo', ir: string[] = ['lista']) {
   depois(() => { const r = $('#rolagem'); if (r) r.scrollTop = S.rasc.rolagem[S.dados.listaAtivaId] ?? 0; });
 }
 
-export const abrirF7 = (primeira: boolean, origem?: HTMLElement | null) => tentarFechar(() => abrir({ tipo: 'f7', primeira }, origem));
+/** The opening; on the first one it ends with the profile, from Ajustes ("Como funciona") it shows steps 1 and 2. */
+export const abrirF7 = (primeira: boolean, origem?: HTMLElement | null) => tentarFechar(() => abrir({ tipo: 'f7', primeira, passo: 1, nome: '', lista: LISTA_PADRAO, mercado: '', erro: '' }, origem));
 
 /** Entering keeps the tab (Compras, Preços, Avulsas) so the example shows what that tab does. */
 export function verExemplo() {

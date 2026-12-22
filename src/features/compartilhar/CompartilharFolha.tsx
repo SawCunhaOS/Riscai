@@ -4,7 +4,7 @@ import { S, depois } from '@/app/store';
 import { $, fechar } from '@/app/navegacao';
 import { Topo } from '@/app/FolhaHost';
 import { itensDe, lista } from '@/shared/lib/model';
-import { linkDaLista, paraEnviar, textoLista } from './lib/link';
+import { linkDaLista, paraEnviar, textoLista, tituloEnvio } from './lib/link';
 import { copiar, podeEnviar } from '@/features/exports/lib/files';
 import { LinkZap } from '@/features/exports/LinkZap';
 
@@ -42,7 +42,7 @@ export function CompartilharFolha() {
       <p className="apoio" style={{ marginTop: 8 }}>Vai uma cópia da lista, sem preços. O que cada um marcar não aparece para o outro.</p>
       <div className="envio">
         {podeEnviar()
-          ? <button type="button" className="btn" onClick={() => { navigator.share({ title: l.nome, text: texto, url: link }).catch((e: unknown) => { if ((e as Error).name !== 'AbortError') { setMsg('Não deu para enviar. Copie o texto e cole na conversa.'); selecionarTexto(); } }); }}>Enviar</button>
+          ? <button type="button" className="btn" onClick={() => { navigator.share({ title: tituloEnvio(S.dados, l), text: texto, url: link }).catch((e: unknown) => { if ((e as Error).name !== 'AbortError') { setMsg('Não deu para enviar. Copie o texto e cole na conversa.'); selecionarTexto(); } }); }}>Enviar</button>
           : <LinkZap texto={texto + '\n\n' + link} id="f4-zap" falhou={() => { setMsg('Não deu para abrir o WhatsApp daqui. Copie o texto e cole na conversa.'); selecionarTexto(); }} />}
         {copia('Copiar texto', texto, 'texto')}
         {copia('Copiar link', link, 'link')}

@@ -9,7 +9,7 @@ import { ListasPainel } from '@/features/listas/ListasPainel';
 import { CompartilharFolha } from '@/features/compartilhar/CompartilharFolha';
 import { ExportarFolha } from '@/features/exports/ExportarFolha';
 import { ApagarFolha, ConteudoFolha, RestaurarFolha } from '@/features/exports/BackupFolhas';
-import { AberturaFolha, SairFolha } from '@/features/welcome/AberturaFolha';
+import { AberturaFolha, SairFolha, VoceFolha } from '@/features/welcome/AberturaFolha';
 
 export function Topo({ titulo, voltar, extra, antes, apos }: { titulo: string; voltar?: string | null; extra?: ReactNode; antes?: ReactNode; apos?: ReactNode }) {
   return (
@@ -33,6 +33,7 @@ function Conteudo() {
     case 'f5': return <ExportarFolha f={f} />;
     case 'f6': return <RestaurarFolha f={f} />;
     case 'f7': return <AberturaFolha f={f} />;
+    case 'voce': return <VoceFolha f={f} />;
     case 'sair': return <SairFolha />;
     case 'apagar': return <ApagarFolha f={f} />;
     case 'conteudo': return <ConteudoFolha />;

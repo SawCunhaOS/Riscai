@@ -13,7 +13,9 @@ export interface Compra { id: string; listaId: string; listaNome: string; avulsa
 export interface CompraAberta { id: string; data: string; avisoVistoEm: string | null }
 export interface Lista { id: string; nome: string; ultimoMercadoId: string | null; compraAberta: CompraAberta | null }
 export interface Nome { id: string; nome: string; chave: string }
-export interface Dados { versao: 1; listaAtivaId: string; exemplo: boolean; listas: Lista[]; produtos: Nome[]; mercados: Nome[]; itens: Item[]; compras: Compra[] }
+/** Who uses this device: the name typed at the opening and, optionally, the usual market. Never leaves the device except in a shared list. */
+export interface Perfil { nome: string; mercadoId?: string }
+export interface Dados { versao: 1; listaAtivaId: string; exemplo: boolean; listas: Lista[]; produtos: Nome[]; mercados: Nome[]; itens: Item[]; compras: Compra[]; perfil?: Perfil }
 /** One purchase of a product, with the purchase it came from. */
 export interface Registro extends ItemCompra { compraId: string; data: string; fechadaEm: number; mercadoId: string | null }
 

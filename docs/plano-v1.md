@@ -1,6 +1,6 @@
 # Riscaí v1.0.0: o que sai
 
-*Pegou? Riscaí.* App de lista de compras de mercado. Sem cadastro e sem servidor: os dados ficam no aparelho.
+*Pegou? Riscaí.* App de lista de compras de mercado. Sem conta, sem senha e sem servidor: tudo fica só no aparelho.
 
 Fonte da verdade do comportamento e do visual: o protótipo validado (`docs/prototipo/riscai.html`, 238 testes em `docs/prototipo/testes/`) e `docs/design/DESIGN.md` (as "Decisões finais do dono" no topo vencem o resto). A v1.0.0 tem **tudo** o que o protótipo faz, mais o que o protótipo não podia fazer por ser uma página dentro de moldura.
 
@@ -14,6 +14,10 @@ Fonte da verdade do comportamento e do visual: o protótipo validado (`docs/prot
 - **Abertura**, rotas com Voltar do aparelho, três layouts (celular, tablet, computador), zoom 200%, teclado, contraste AA.
 
 ## O que só existe no app de verdade (novo na v1.0.0)
+- **Boas-vindas com cadastro (pedido do dono, 22/12/2026):** a primeira abertura é a tela de boas-vindas em 3 passos na mesma folha, com indicador de passo (`aria-current`), Voltar entre passos e Próximo/Começar no polegar. 1, o que é: a demonstração "Anotou, pegou, riscou.", o slogan e uma frase; "Ver com dados de exemplo" continua aqui. 2, como usar: 4 linhas (anota em casa; toca no item e ele risca; fecha com o mercado, Compras e Preços mostram gasto e o que subiu; Avulsas para o que comprou sem lista). 3, cadastro: **seu nome (obrigatório, até 40, erro "Escreva seu nome.")**, nome da primeira lista (opcional, já vem "Compra do mês") e mercado onde costuma ir (opcional). Enter avança. Ao concluir: cria a primeira lista com o nome escolhido, o mercado vira o mercado da lista (já vem no Fechar compra; e na avulsa quando não houver último), o nome vai para o perfil e a Lista abre com o campo de anotar focado. Tudo só no aparelho, sem conta nem servidor.
+  - Voltar do aparelho no passo 2 ou 3 volta ao anterior; no passo 1 da primeira abertura fica na abertura (não há X: sai só pelo cadastro ou pelo exemplo). O modo exemplo não pede cadastro. Quem já tem dados próprios e nenhum nome não vê o cadastro à força: uma faixa na Lista, uma vez, pergunta "Como você quer ser chamado?" e leva a Ajustes > Você. "Como funciona" em Ajustes mostra os passos 1 e 2.
+  - Onde o nome aparece: "Oi, <nome>. Sua lista está pronta." na Lista vazia (primeiro nome se for longo); Ajustes > Você (nome e mercado editáveis, mesmas regras); texto compartilhado "Lista de <nome>: <lista>"; lista recebida "Enviada por <nome>" (o link leva o nome, nunca o mercado).
+  - Dados: `perfil: { nome, mercadoId? }` opcional nos dados próprios. Backup continua `lista-compras-backup` versão 1; perfil opcional na leitura e conferido campo a campo (o backup do protótipo, sem perfil, restaura igual). Apagar tudo apaga o nome também.
 - **Instalável e offline:** manifesto, ícones (192, 512, maskable, apple-touch), service worker com cache do app; abrir sem internet funciona depois da primeira visita. Faixa "Instalar" com o pedido do navegador; no iPhone, os passos.
 - **Dados guardados de verdade:** IndexedDB (`RiscaiDB`), com fallback em `localStorage`; pedir ao navegador para não apagar (`navigator.storage.persist`) depois do primeiro dado salvo; sincronizar entre abas.
 - **Downloads de verdade:** CSV (UTF-8 com BOM, seguro contra fórmula) e backup JSON viram arquivo. Mesmo formato de backup do protótipo: o backup feito no protótipo restaura no app.

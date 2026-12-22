@@ -58,6 +58,24 @@ describe('backup', () => {
     expect(b.dados.exemplo).toBe(false);
     expect((JSON.parse(textoBackup(b.dados)) as { dados: unknown }).dados).toEqual((JSON.parse(t) as { dados: unknown }).dados);
   });
+  it('perfil: vai e volta no backup; sem perfil (protótipo) continua restaurando', () => {
+    const d = exemplo(); d.exemplo = false; d.perfil = { nome: 'Ana Maria', mercadoId: 'mB' };
+    const b = lerBackup(textoBackup(d));
+    expect(b.ok && b.dados.perfil).toEqual({ nome: 'Ana Maria', mercadoId: 'mB' });
+    const semMercado = structuredClone(d); semMercado.perfil = { nome: 'Ana' };
+    const c = lerBackup(textoBackup(semMercado));
+    expect(c.ok && c.dados.perfil).toEqual({ nome: 'Ana' });
+    const sem = lerBackup(textoBackup(exemplo()));
+    expect(sem.ok && 'perfil' in sem.dados).toBe(false);
+  });
+  it('perfil conferido campo a campo: nome vazio, longo, não texto ou mercado que não existe recusam', () => {
+    const base = JSON.parse(textoBackup(exemplo())) as { dados: Record<string, unknown> };
+    const com = (perfil: unknown) => { const c = structuredClone(base); c.dados.perfil = perfil; return lerBackup(JSON.stringify(c)); };
+    expect(com(null).ok).toBe(true);
+    expect(com({ nome: 'Zé' }).ok).toBe(true);
+    for (const ruim of [{ nome: '' }, { nome: '   ' }, { nome: 'a'.repeat(41) }, { nome: 7 }, { nome: 'Zé', mercadoId: 'zz' }, 'Zé', []])
+      expect(com(ruim)).toEqual({ ok: false, motivo: 'danificado' });
+  });
   it('44: motivos de recusa', () => {
     const t = textoBackup(exemplo());
     expect(lerBackup('oi')).toEqual({ ok: false, motivo: 'nao_e_backup' });

@@ -152,13 +152,28 @@ export function sair(depoisDe?: () => void) {
     S.rasc.f1 = null; gravarRasc(); const f2 = f.f2; abrir(f2, f2.origemEl);
     const k = 'duv' + f.ctx.id; depois(() => $(`[data-k="${k}"]`)?.focus()); return;
   }
-  if (f.tipo === 'f7' && f.primeira && !depoisDe) { fechar(() => depois(() => $('#novo')?.focus()), false); return; }
+  /* the first opening only ends with the profile (or the example): Escape goes one step back, never out */
+  if (f.tipo === 'f7' && f.primeira && !depoisDe) { if (f.passo > 1) irPasso(f.passo - 1 as 1 | 2); return; }
   fechar(depoisDe);
 }
+
+/** Opening steps are history entries too ('f:p2', 'f:p3'), so the device's Back goes one step back. */
+export function irPasso(passo: 1 | 2 | 3) {
+  const f = S.folha; if (f?.tipo !== 'f7' || f.passo === passo) return;
+  const antes = f.passo, p = pilha(); f.passo = passo; f.falhou = false;
+  navegar(passo > antes ? [...p, 'f:p' + passo] : p.slice(0, p.length - (antes - passo)));
+  emit(); focarPasso();
+}
+const focarPasso = () => depois(() => { const c = $('#folha-corpo'), d = $('#folha'); if (c) c.scrollTop = 0; if (d) d.scrollTop = 0; $('#folha-h')?.focus(); });
 /** Back pressed with a sheet open: closes it (asking first if needed); a sheet under it stays. */
 export const voltarNaFolha = (destino: Pilha | null, seguir: () => void) => {
-  const p = pilha();
-  if (destino && destino.length === p.length - 1 && destino.every((x, i) => x === p[i])) tentarFechar(); else tentarFechar(seguir);
+  const p = pilha(), umAtras = !!destino && destino.length === p.length - 1 && destino.every((x, i) => x === p[i]);
+  const f = S.folha;
+  if (f?.tipo === 'f7' && umAtras) {
+    if (f.passo > 1) { f.passo = f.passo - 1 as 1 | 2; f.falhou = false; corrigirPilha(destino); emit(); focarPasso(); return; }
+    if (f.primeira) return; // step 1 of the first opening stays: the history entry comes back
+  }
+  if (umAtras) tentarFechar(); else tentarFechar(seguir);
 };
 /** Item sheet open with unsaved values asks; other sheets just close. */
 export const semPerder = (f: () => void) => S.folha?.tipo === 'f1' ? tentarFechar(f) : S.folha ? fechar(f, false) : f();

@@ -1,6 +1,6 @@
 // Backup file: the same format as the prototype, so a backup made there restores here. Untrusted input is checked field by field.
 import { chaveDe, isoLocal, paraData } from '@/shared/lib/format';
-import type { Compra, CompraAberta, Dados, Emb, Item, ItemCompra, Lista, Nome, Valores } from '@/shared/lib/model';
+import type { Compra, CompraAberta, Dados, Emb, Item, ItemCompra, Lista, Nome, Perfil, Valores } from '@/shared/lib/model';
 
 export const FORMATO = 'lista-compras-backup';
 export type Motivo = 'nao_e_backup' | 'danificado' | 'versao_nova' | 'vazio' | 'grande';
@@ -57,7 +57,9 @@ export function lerBackup(texto: string): Lido {
     });
     listas.forEach((l) => exigir(!!l.compraAberta === itens.some((i) => i.listaId === l.id && i.status === 'carrinho')));
     if (!itens.length && !compras.length) return falha('vazio');
+    // optional (older backups and the prototype's have none); checked like the rest
+    const perfil = nulo(d.perfil, (p): Perfil => { const o = obj(p), m = merc(o.mercadoId); return { nome: txt(o.nome, 40), ...(m ? { mercadoId: m } : {}) }; });
     const criado = new Date(B.criadoEm as string); exigir(!isNaN(criado.getTime()));
-    return { ok: true, criadoEm: criado, dados: { versao: 1, listaAtivaId: lst(d.listaAtivaId), exemplo: false, listas, produtos, mercados, itens, compras } };
+    return { ok: true, criadoEm: criado, dados: { versao: 1, listaAtivaId: lst(d.listaAtivaId), exemplo: false, listas, produtos, mercados, itens, compras, ...(perfil ? { perfil } : {}) } };
   } catch { return falha('danificado'); }
 }

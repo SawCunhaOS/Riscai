@@ -31,7 +31,7 @@ export function RecebidaPage() {
   return (
     <div className="ajustes">
       <Cab titulo="Lista recebida" />
-      <p className="apoio" style={{ padding: '0 var(--mt)' }}>Alguém compartilhou esta lista com você. Vai sem preços: o que você marcar fica só aqui.</p>
+      <p className="apoio" style={{ padding: '0 var(--mt)' }}>{r.de ? 'Enviada por ' + r.de + '.' : 'Alguém compartilhou esta lista com você.'} Vai sem preços: o que você marcar fica só aqui.</p>
       <div className="tit-grupo"><h2 id="rec-nome">{r.nome}</h2><span className="subtotal">{plural(r.itens.length, 'item', 'itens')}</span></div>
       <ul className="grupo" aria-labelledby="rec-nome">
         {r.itens.map((i) => <li key={i.nome} className="aj"><span className="l1"><b>{i.nome}</b><small>{i.modo === 'kg' ? fmtNum.format(i.pesoG / 1000) + ' kg' : textoQtd({ ...padrao, qtdUn: i.qtdUn, emb: i.emb })}</small></span></li>)}

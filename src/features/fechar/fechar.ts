@@ -7,6 +7,7 @@ import { fecharCompra as fecharNosDados } from '@/features/lista/lib/acoes';
 import { assentar } from '@/features/lista/lista';
 import { validarData } from '@/shared/lib/format';
 import { itensDe, lista } from '@/shared/lib/model';
+import { mercadoHabitual } from '@/features/welcome/lib/perfil';
 
 export function abrirF2(origem?: HTMLElement | null) {
   const l = lista(S.dados), car = itensDe(S.dados).filter((i) => i.status === 'carrinho');
@@ -14,9 +15,9 @@ export function abrirF2(origem?: HTMLElement | null) {
   assentar(false);
   const aberta = l.compraAberta;
   tentarFechar(() => {
-    const f: F2 = { tipo: 'f2', data: aberta.data, mercadoId: l.ultimoMercadoId, novo: null, tirar: new Set() }, r = S.rasc.f2[l.id];
+    const f: F2 = { tipo: 'f2', data: aberta.data, mercadoId: l.ultimoMercadoId ?? mercadoHabitual(S.dados), novo: null, tirar: new Set() }, r = S.rasc.f2[l.id];
     if (r && r.compraId === aberta.id) Object.assign(f, {
-      data: r.data, mercadoId: (r.mercadoId && S.dados.mercados.some((m) => m.id === r.mercadoId)) || r.mercadoId === null ? r.mercadoId : l.ultimoMercadoId,
+      data: r.data, mercadoId: (r.mercadoId && S.dados.mercados.some((m) => m.id === r.mercadoId)) || r.mercadoId === null ? r.mercadoId : l.ultimoMercadoId ?? mercadoHabitual(S.dados),
       novo: r.novo, tirar: new Set(r.tirar.filter((id) => itensDe(S.dados).some((i) => i.id === id))), retomado: true,
     });
     abrir(f, origem);

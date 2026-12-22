@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Riscaí: Pegou? Riscaí.",
   "short_name": "Riscaí",
-  "description": "Pegou? Riscaí. Lista de compras de mercado: anote, risque o que pegou, veja quanto gastou e o que subiu de preço. Sem cadastro.",
+  "description": "Pegou? Riscaí. Lista de compras de mercado: anote, risque o que pegou, veja quanto gastou e o que subiu de preço. Sem conta e sem senha.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

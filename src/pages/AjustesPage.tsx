@@ -10,6 +10,8 @@ import { TEMAS, mudarTema, type Tema } from '@/features/settings/tema';
 import { instalar, situacaoInstalar } from '@/features/install/install';
 import { backupDosAjustes } from '@/features/exports/BackupFolhas';
 import { abrirF7, sairDoExemplo, verExemplo } from '@/features/welcome/exemplo';
+import { abrirVoce } from '@/features/welcome/AberturaFolha';
+import { nomeMercadoHabitual } from '@/features/welcome/lib/perfil';
 import { abrirF5 } from './ComprasPage';
 import { Cab } from './comum';
 
@@ -30,6 +32,10 @@ export function AjustesPage() {
   return (
     <div className="ajustes">
       <Cab titulo="Ajustes" /><FaixaCel />
+      {!ex && !erro && <Grupo t="Você">
+        <Linha t="Seu nome" estado={S.dados.perfil?.nome ?? 'Ainda não informado'} fazer={(o) => abrirVoce(o)} k="voce" />
+        <Linha t="Mercado onde costuma ir" estado={nomeMercadoHabitual(S.dados) || 'Nenhum'} fazer={(o) => abrirVoce(o, 'mercado')} k="voce-mercado" />
+      </Grupo>}
       <Grupo t="Aparência">
         <div className="aj aj-tema"><span className="l1" id="l-tema"><b>Tema</b></span>
           <div className="duas tres" role="radiogroup" aria-labelledby="l-tema">
@@ -58,9 +64,9 @@ export function AjustesPage() {
       </Grupo>
       <section className="sobre"><Marca classe="m40 cor" />
         <div><h2>Riscaí</h2><p className="slogan">Pegou? Riscaí.</p><p className="apoio">{'Versão ' + __APP_VERSION__ + '.'}</p>
-          <p className="apoio">Sem cadastro. Listas e compras ficam só neste aparelho; quem limpar os dados do navegador apaga tudo. O backup não tem senha: quem tiver o arquivo lê suas compras.</p></div>
+          <p className="apoio">Sem conta e sem senha. Tudo fica só neste aparelho; quem limpar os dados do navegador apaga tudo. O backup não tem senha: quem tiver o arquivo lê suas compras.</p></div>
       </section>
-      {!ex && (tem || erro) && <div className="grupo apagar"><Linha t="Apagar tudo" estado={erro ? 'Começar do zero' : 'Listas, compras e preços deste aparelho'} fazer={abrirApagar} k="apagar" seta={false} classe=" perigo" /></div>}
+      {!ex && (tem || erro) && <div className="grupo apagar"><Linha t="Apagar tudo" estado={erro ? 'Começar do zero' : 'Listas, compras, preços e seu nome'} fazer={abrirApagar} k="apagar" seta={false} classe=" perigo" /></div>}
     </div>
   );
 }
