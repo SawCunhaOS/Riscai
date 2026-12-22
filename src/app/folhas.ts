@@ -1,0 +1,21 @@
+// The sheets (dialogs) of the app. One at a time; the item sheet can sit on top of "Fechar compra".
+import type { Lido } from '@/features/exports/lib/backup';
+import type { Erros, Rascunho } from '@/features/item/lib/item';
+import type { Item, ItemCompra, Modo } from '@/shared/lib/model';
+
+interface Base { origemEl?: HTMLElement | null; sel?: string | null }
+export type Ctx = { tipo: 'item'; id: string } | { tipo: 'compra'; compraId: string; id: string };
+/** F1: one item of a list or of a closed purchase. */
+export interface F1 extends Base { tipo: 'f1'; ctx: Ctx; nome: string; orig: Item | ItemCompra; r: Rascunho; base: string; erros: Erros; guardado: Partial<Record<Modo, [number | null, boolean]>>;
+  pergunta: string | null; depois: (() => void) | null; editaNome?: boolean; reaberto?: boolean; abreEmb?: boolean; volta?: 'f2'; f2?: F2; erroSalvar?: boolean }
+/** F2: closing the purchase. */
+export interface F2 extends Base { tipo: 'f2'; data: string; mercadoId: string | null; novo: string | null; tirar: Set<string>; aberto?: boolean; retomado?: boolean; erro?: boolean; erroData?: string }
+export interface F5 extends Base { tipo: 'f5'; tudo: boolean }
+export interface F6 extends Base { tipo: 'f6'; bk: Extract<Lido, { ok: true }> | null; erro: string; cola: string; falhou?: boolean }
+export interface F7 extends Base { tipo: 'f7'; primeira: boolean }
+export interface Apagar extends Base { tipo: 'apagar'; falhou?: boolean }
+export type Folha = F1 | F2 | F5 | F6 | F7 | Apagar | (Base & { tipo: 'f3' | 'f4' | 'sair' | 'conteudo' });
+
+/** Sheets that fill the side column on a computer instead of covering the screen. */
+export const PAINEL = ['f1', 'f2', 'f4', 'f5'];
+export const CHEIA = ['f1', 'f2', 'f5'];

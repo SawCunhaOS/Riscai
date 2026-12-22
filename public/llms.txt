@@ -1,0 +1,23 @@
+# Riscaí
+
+> Pegou? Riscaí. Aplicativo web gratuito, em português, de lista de compras de mercado. A pessoa anota o que falta em casa, risca com um toque o que já pegou no mercado, fecha a compra com o mercado e a data, e depois vê quanto gastou por mês e o que subiu de preço. Sem cadastro e sem servidor: os dados ficam no navegador do aparelho. Instalável no Android e no iPhone; abre sem internet depois da primeira visita.
+
+- [Abrir o aplicativo](https://sawcunhaos.github.io/Risca-/): a lista
+- [Código-fonte](https://github.com/SawCunhaOS/Risca-): React + TypeScript, licença Apache-2.0
+
+## Telas
+
+- Lista: várias listas; anotar; marcar com um toque (o item é riscado e desce para "No carrinho"); preço estimado pela última compra, marcado com "~"; item por unidade ou por quilo; tamanho da embalagem; "Não encontrei"; total do carrinho; fechar a compra com mercado, data, preços a conferir e o que continua na lista.
+- Avulsas: compra de um item sem lista (pão, gelo), com mercado opcional; entra no gasto e na comparação de preços.
+- Compras: gasto por mês em colunas, filtros de período e mercado, compras por mês, detalhe com correção e exclusão.
+- Preços: cada item com a variação do último preço (no mesmo mercado; "sem mercado" se compara com "sem mercado"), por quilo, litro ou unidade; minigráfico com 4 preços ou mais; histórico do item.
+- Ajustes: tema claro, escuro ou automático; exportar planilha CSV e resumo em texto; backup e restauração com comparação; dados de exemplo separados; apagar tudo com Desfazer.
+
+## Compartilhar
+
+- Texto da lista ou link com a lista comprimida no próprio endereço (depois do #, que não vai a servidor). Vão só o nome da lista e os itens por comprar com a quantidade; preços e histórico nunca saem do aparelho. Quem abre o link vê a lista e pode salvar uma cópia.
+
+## Privacidade
+
+- Não há cadastro, conta nem banco de dados no servidor. Tudo fica no IndexedDB do navegador.
+- Os dados só saem do aparelho quando a pessoa exporta, compartilha ou baixa um backup. O backup não tem senha.

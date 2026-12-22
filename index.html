@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riscaí, lista de compras</title>
+<meta name="description" content="Pegou? Riscaí. Lista de compras de mercado: anote, risque o que pegou, feche a compra e veja quanto gastou e o que subiu de preço. Sem cadastro: os dados ficam no seu aparelho.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201B1E">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<!-- the font of the first screen: fetched with the CSS instead of after it -->
+<link rel="preload" href="/src/shared/styles/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<!-- installed on iPhone/iPad: full screen, app name under the icon -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Riscaí">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- link previews (WhatsApp, social networks) -->
+<link rel="canonical" href="https://sawcunhaos.github.io/Risca-/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riscaí">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Riscaí: Pegou? Riscaí.">
+<meta property="og:description" content="Lista de compras de mercado: anote, risque o que pegou e veja quanto gastou e o que subiu de preço. Sem cadastro.">
+<meta property="og:url" content="https://sawcunhaos.github.io/Risca-/">
+<meta property="og:image" content="https://sawcunhaos.github.io/Risca-/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo do Riscaí com o slogan Pegou? Riscaí.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Riscaí: Pegou? Riscaí.">
+<meta name="twitter:description" content="Lista de compras de mercado: anote, risque o que pegou e veja quanto gastou e o que subiu de preço. Sem cadastro.">
+<meta name="twitter:image" content="https://sawcunhaos.github.io/Risca-/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Riscaí",
+  "slogan": "Pegou? Riscaí.",
+  "url": "https://sawcunhaos.github.io/Risca-/",
+  "image": "https://sawcunhaos.github.io/Risca-/og-image.png",
+  "description": "Lista de compras de mercado com várias listas, marcação com um toque, fechamento da compra, compras avulsas, gasto por mês e variação de preços por item. Sem cadastro e sem servidor.",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "Android, iOS, Windows, macOS, Linux (navegador)",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+}
+</script>
+<script>
+  // apply the saved theme before first paint (also in features/settings/tema.ts)
+  try { var t = localStorage.getItem('riscai:tema'); if (t === 'claro' || t === 'escuro') { document.documentElement.dataset.tema = t; document.querySelectorAll('meta[name=theme-color]').forEach(function (m) { m.content = t === 'claro' ? '#FFFFFF' : '#201B1E'; }); } } catch (e) {}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="padding:24px">O Riscaí precisa de JavaScript ativado.</p></noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

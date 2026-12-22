@@ -1,0 +1,6 @@
+/* Only in the published app: the received list. Everything else is the prototype's CSS. */
+#app[data-tela=recebida] .menu a{color:var(--txt2)}
+#indice .ajustes>.apoio{margin:0 0 4px}
+.ajustes ul.grupo{padding:0;margin-top:0}
+/* the real link is long: two lines are enough to see it is there; copying takes it whole */
+.link-ex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
