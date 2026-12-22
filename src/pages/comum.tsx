@@ -1,6 +1,6 @@
 // Pieces shared by Avulsas, Compras, Preços and Ajustes: header, filters, empty screens, which detail shows beside the index.
 import type { ReactNode } from 'react';
-import { S, anunciar, depois, emit, noExemplo, type Det } from '@/app/store';
+import { S, anunciar, depois, emit, type Det } from '@/app/store';
 import { $, focarTela, irDetalhe, irPara, mDuplo } from '@/app/navegacao';
 import { Icone, Marca } from '@/shared/ui/Icon';
 import { brl, plural } from '@/shared/lib/format';
@@ -8,7 +8,6 @@ import { resumo } from '@/shared/lib/calc';
 import { comprasOrd, nomeMercado } from '@/shared/lib/model';
 import { PERIODOS, filtrar, mercadosUsados, type Periodo } from '@/features/compras/lib/compras';
 import { linhasPrecos } from '@/features/precos/linhas';
-import { verExemplo } from '@/features/welcome/exemplo';
 
 /** Header of a tab; with a detail beside it on a wide screen the detail holds the h1. */
 export const Cab = ({ titulo, children }: { titulo: string; children?: ReactNode }) => {
@@ -65,7 +64,6 @@ export const TelaVazia = ({ classe, titulo, texto }: { classe: 'colunas' | 'pont
     <h2>{titulo}</h2><p>{texto}</p>
     <div className="fila">
       <button type="button" className="btn" data-k="v-lista" onClick={() => irPara('lista')}>Ir para a lista</button>
-      {!noExemplo() && <button type="button" className="btn-2" data-k="v-ex" onClick={verExemplo}>Ver com dados de exemplo</button>}
     </div>
   </div>
 );

@@ -9,7 +9,7 @@ import { temDados } from '@/shared/lib/model';
 import { TEMAS, mudarTema, type Tema } from '@/features/settings/tema';
 import { instalar, situacaoInstalar } from '@/features/install/install';
 import { backupDosAjustes } from '@/features/exports/BackupFolhas';
-import { abrirF7, sairDoExemplo, verExemplo } from '@/features/welcome/exemplo';
+import { abrirF7, sairDoExemplo } from '@/features/welcome/exemplo';
 import { abrirVoce } from '@/features/welcome/AberturaFolha';
 import { nomeMercadoHabitual } from '@/features/welcome/lib/perfil';
 import { abrirNovidades } from '@/features/settings/Novidades';
@@ -63,7 +63,7 @@ export function AjustesPage() {
       </Grupo>
       <Grupo t="Ajuda">
         <Linha t="Como funciona" fazer={(o) => abrirF7(false, o)} k="como" />
-        {ex ? <Linha t="Sair do exemplo" estado="Volta para a sua lista" fazer={sairDoExemplo} k="sair" seta={false} /> : <Linha t="Ver com dados de exemplo" estado="Sua lista fica guardada" fazer={verExemplo} k="exemplo" seta={false} />}
+        {ex && <Linha t="Sair do exemplo" estado="Volta para a sua lista" fazer={sairDoExemplo} k="sair" seta={false} />}
       </Grupo>
       <section className="sobre"><Marca classe="m40 cor" />
         <div><h2>Riscaí</h2><p className="slogan">Pegou? Riscaí.</p><p className="apoio">{'Versão ' + __APP_VERSION__ + '.'}</p>

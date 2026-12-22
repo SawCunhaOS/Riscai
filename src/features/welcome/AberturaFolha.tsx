@@ -6,7 +6,7 @@ import { $, abrir, fechar, irPara, irPasso, tentarFechar } from '@/app/navegacao
 import { Topo } from '@/app/FolhaHost';
 import type { F7, Voce } from '@/app/folhas';
 import { Icone, Marca, type NomeIcone } from '@/shared/ui/Icon';
-import { deixarExemplo, verExemplo } from './exemplo';
+import { deixarExemplo } from './exemplo';
 import { MAX_LISTA, MAX_MERCADO, MAX_NOME, cadastrar, erroNome, mudarPerfil, nomeCurto, nomeMercadoHabitual } from './lib/perfil';
 
 const Passo = ({ classe, palavra, texto }: { classe: string; palavra: string; texto: string }) => (
@@ -128,9 +128,7 @@ export function AberturaFolha(_: { f: F7 }) {
       {f.passo === 1 && <p className="o-que-e">Sua lista de compras do mercado, do jeito que você já faz no papel.</p>}
       <Indicador passo={f.passo} total={total} />
       {primario}
-      {f.passo === 1
-        ? f.primeira && <button type="button" className="btn-ex" id="f7-exemplo" onClick={() => fechar(verExemplo, false)}>Ver com dados de exemplo</button>
-        : <button type="button" className="btn-ex" id="f7-voltar" onClick={() => irPasso(f.passo - 1 as 1 | 2)}>Voltar</button>}
+      {f.passo > 1 && <button type="button" className="btn-ex" id="f7-voltar" onClick={() => irPasso(f.passo - 1 as 1 | 2)}>Voltar</button>}
     </div>
   </>;
 }
