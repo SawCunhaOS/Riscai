@@ -4,7 +4,7 @@
 
 *Pegou? Riscaí.* Lista de compras de mercado: anote o que falta em casa, risque com um toque o que já pegou, feche a compra e veja quanto gastou e o que subiu de preço.
 
-**Site:** https://sawcunhaos.github.io/Risca-/
+**Site:** https://sawcunhaos.github.io/riscai/
 
 Sem cadastro e sem servidor: os dados ficam só no navegador da pessoa. Funciona no celular, no tablet e no computador, pode ser instalado como aplicativo e abre sem internet depois da primeira visita.
 

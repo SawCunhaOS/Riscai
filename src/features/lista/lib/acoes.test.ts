@@ -87,7 +87,7 @@ describe('compartilhar', () => {
     expect(r.itens[0]).toEqual({ nome: 'Leite', modo: 'un', qtdUn: 1, pesoG: 1000, emb: { tipo: 'volume', base: 1000 } });
     expect(r.itens[1]).toMatchObject({ modo: 'kg', pesoG: 800 });
     expect(JSON.stringify(r)).not.toMatch(/preco|590/);
-    expect(linkDaLista(d, lista(d), 'https://x.github.io/Risca-/')).toBe('https://x.github.io/Risca-/#/recebida?l=' + cod);
+    expect(linkDaLista(d, lista(d), 'https://x.github.io/riscai/')).toBe('https://x.github.io/riscai/#/recebida?l=' + cod);
   });
   it('link danificado ou estranho não abre', () => {
     const d = exemplo(), cod = codificar(d, lista(d));
