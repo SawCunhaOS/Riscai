@@ -2,6 +2,13 @@
 
 O que mudou em cada versão. O app mostra este arquivo em Ajustes > Novidades, e a publicação usa o trecho da versão nas notas da release.
 
+## 1.2.1 (30/12/2026)
+
+- A opção escolhida, como o tema ou Unidade e Quilo, ganhou um contorno.
+- No escuro, o carrinho se destaca mais da lista.
+- No escuro, as cores de "Subiu" e "Caiu" ficaram mais fáceis de distinguir, também para quem tem daltonismo.
+- No computador e no tablet, uma barra marca a linha que está aberta ao lado.
+
 ## 1.2.0 (22/12/2026)
 
 - Receitas: guarde os ingredientes com a quantidade ("500 g", "1/2 xícara") e o modo de preparo.

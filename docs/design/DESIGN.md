@@ -1,6 +1,7 @@
 # DECISÕES FINAIS DO DONO (21/12/2026, vencem o resto)
 - Nome: **Riscaí**. Slogan: **"Pegou? Riscaí."** "Anotou, pegou, riscou." fica só como demonstração na abertura.
 - Cor de "já peguei": **uva** #7A32A5 no claro, #D49DFC no escuro (estudo-de-cores.md). Onde se lê beterraba, vale uva. Sem opção de cor em Ajustes.
+- Ajustes de cor da 1.2.1 (daltonismo e seleção): no escuro, carrinho #3C2350, "Subiu" #FED080 e "Caiu" #89DBE0; opção escolhida com contorno `--cont`; linha aberta com barra de 4 px `--txt`. No claro, "Subiu" #874600 fica: as trocas testadas pioravam ou ficavam quase pretas. Estes valores vencem os de direction.md e direction2.md.
 - Cinco abas: Lista, **Avulsas**, Compras, Preços, Ajustes. Avulsa = compra de um item sem lista, com mercado opcional.
 - Compras sem mercado são comparadas entre si.
 - v1.1.0 (22/12/2026, vence ux2.md): os avisos somem sozinhos (10 s com Desfazer, 5 s sem), menos Apagar tudo e Restaurar; "1 un" não aparece na linha e "Pôr preço" vira "Preço" em A comprar; "2 leite" e vírgulas são lidos ao anotar, com Desfazer.
